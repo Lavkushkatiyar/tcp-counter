@@ -1,6 +1,8 @@
 {
   "tasks": {
-    "dev": "deno run --watch main.ts"
+    "dev": "deno run -A  main.js",
+    "test": "deno run -A test",
+    "cvg": "deno -A test --coverage"
   },
   "imports": {
     "@std/assert": "jsr:@std/assert@1"

@@ -19,8 +19,8 @@
 
 # things to do
 
-- [] config the deno.json file
-- [] create Directory structure
+- [Y] config the deno.json file
+- [Y] create Directory structure
 - []implement the functions of central server to handle the agents request
 -
 
