@@ -1,6 +1,11 @@
-export class Counter {
-  constructor(counterName) {
-    this.counterName = counterName;
-    this.counterValue = 0;
+export class CounterStore {
+  counters;
+  constructor() {
+    this.counters = {};
+  }
+  create(counter_name) {
+    this.counters[counter_name] = 0;
+
+    return { success: true, value: this.counters[counter_name] };
   }
 }

@@ -1,20 +1,22 @@
 import { assertEquals, assertThrows } from "@std/assert";
 import { beforeEach, describe, it } from "@std/testing/bdd";
-import { Counter } from "../counter-manager.js";
+import { CounterStore } from "../counter-manager.js";
 
-describe("counterClass : branch of testing of counter ", () => {
+describe("counterClass : branch of testing of counter creation ", () => {
   const counter_name = "day";
   let counter;
 
   beforeEach(() => {
-    counter = new Counter(counter_name);
+    counter = new CounterStore();
   });
 
-  it("counterClass:  will initialize the counter with given name ", () => {
-    assertEquals(counter.counterName, counter_name);
+  it("create:  will initialize the counter with given name ", () => {
+    const { success } = counter.create(counter_name);
+    assertEquals(success, true);
   });
 
-  it("counterClass:  will initialize the counter with value 0", () => {
-    assertEquals(counter.counterValue, 0);
+  it("create:  will initialize the counter with value 0", () => {
+    const { value } = counter.create(counter_name);
+    assertEquals(value, 0);
   });
 });

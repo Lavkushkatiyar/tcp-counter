@@ -8,6 +8,19 @@
   2. receiver [Server] (receives the data )
 - 3 . for testing them i would use simple dummy data
 
+# data structure
+
+```js
+class CounterStore ={ 
+  counters = {} ;
+  create(counter_name);
+adds the counter in object with value 0 
+
+   inc(counter_name);
+finds the counter in the object and increment the value by 1
+}
+```
+
 # function to implement in server
 
 ```js
