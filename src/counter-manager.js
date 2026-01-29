@@ -13,6 +13,7 @@ export class CounterStore {
         error: `counterName is undefined`,
       };
     }
+
     if ((counterName in this.#counters)) {
       return {
         success: false,
@@ -24,5 +25,31 @@ export class CounterStore {
     this.#counters[counterName] = 0;
 
     return { success: true, body: counterName, error: "" };
+  }
+
+  inc(counterName) {
+    if (!counterName) {
+      return {
+        success: false,
+        body: counterName,
+        error: "Counter name is undefined",
+      };
+    }
+
+    if (!(counterName in this.#counters)) {
+      return {
+        success: false,
+        body: counterName,
+        error: `Counter ${counterName} does not exist`,
+      };
+    }
+
+    this.#counters[counterName] += 1;
+
+    return {
+      success: true,
+      body: { name: counterName },
+      error: "",
+    };
   }
 }
