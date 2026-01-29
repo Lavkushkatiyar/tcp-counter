@@ -58,8 +58,9 @@ const listener = Deno.listen({
   port: "8001",
   transport: "tcp",
 });
+
 for await (const connection of listener) {
-  console.log(`connection Started :`);
+  console.log(`connection Started :${connection.localAddr}`);
 
   const counterStore = new CounterStore();
 

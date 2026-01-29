@@ -1,12 +1,12 @@
 # broad plan
 
-- i want to create a simple prototype of tcp communication .
-- there would be 2 function talking to each other
+- I want to create a simple prototype of tcp communication .
+- There would be 2 function talking to each other
 -
   1. sender (that will send the data )
 -
   2. receiver [Server] (receives the data )
-- 3 . for testing them i would use simple dummy data
+- 3 . For testing them i would use simple dummy data
 
 # data structure
 

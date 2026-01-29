@@ -66,6 +66,41 @@ delete ( counterName )
 - exit simple closes the connections with the server
 ```
 
+# counter Functions to implements
+
+Got it — only the functions we already wrote tests for. Keeping your exact
+style.
+
+---
+
+## CENTRAL SERVER IMPLEMENTATION — functions with tests already written
+
+````js
+[✅] create(counterName)
+
+testCases 
+
+[✅] i have to test success when counter is new
+[✅] i have to test error when `counterName` is undefined
+[✅] i have to test error when counter already exists
+[✅] i have to test response format (success, body, error)
+
+---
+
+[✅] inc(counterName)
+
+[✅] i have to test it will respond with error if the counter does not exist (error text: `counter counterName doesn't exist`)
+[✅] i have to test it will increment an existing counter and return success (response: `{ success: true, body: counterName, error: "" }`)
+[✅] i have to test successive increments still return success (stateful behaviour)
+
+
+[✅] i have to test calling without a name returns `counter undefined doesn't exist` 
+
+
+---
+
+
+
 # response Type
 
 ```js
@@ -79,7 +114,7 @@ delete ( counterName )
     body : counterName,
     error :errorMessage 
     };
-```
+````
 
 # main.js
 
