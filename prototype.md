@@ -14,6 +14,7 @@
 class CounterStore ={ 
   counters = {} ;
   create(counter_name);
+  
 adds the counter in object with value 0 
 
    inc(counter_name);
@@ -38,7 +39,7 @@ server() ----
  2 . increment(counter_name) 
  -> receives the counter_name and increases the value by 1
 
-# sender()
+# agents()
 sender will send command 
 
 1. To create a counter the command would be like 
@@ -48,4 +49,4 @@ sender will send command
 - increment <counter_name >
 ```
 
-# server ->
+# 

@@ -1,12 +1,7 @@
-import { CounterStore } from "./counter-manager.js";
+import { CounterStore } from "./agent-prototype.js";
 
 const decoder = new TextDecoder();
 const encoder = new TextEncoder();
-
-const listener = Deno.listen({
-  port: "8001",
-  transport: "tcp",
-});
 
 const formatResponse = (response) =>
   `counter : ${response.counterName}  created : ${response.success}  value : ${response.value}\n`;
@@ -59,6 +54,10 @@ const handleConnection = async (connection) => {
   return { request: content };
 };
 
+const listener = Deno.listen({
+  port: "8001",
+  transport: "tcp",
+});
 for await (const connection of listener) {
   console.log(`connection Started :`);
 

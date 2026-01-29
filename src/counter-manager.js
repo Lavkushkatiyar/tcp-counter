@@ -1,21 +1,28 @@
 export class CounterStore {
   #counters;
 
-  constructor() {
-    this.#counters = {};
+  constructor(memory) {
+    this.#counters = memory;
   }
 
   create(counterName) {
+    if (counterName === undefined) {
+      return {
+        success: false,
+        body: counterName,
+        error: `counterName is undefined`,
+      };
+    }
+    if ((counterName in this.#counters)) {
+      return {
+        success: false,
+        body: counterName,
+        error: `counter ${counterName} already exist`,
+      };
+    }
+
     this.#counters[counterName] = 0;
 
-    return { counterName, success: true, value: this.#counters[counterName] };
-  }
-
-  increment(counterName) {
-    const currValue = this.#counters[counterName];
-
-    this.#counters[counterName] = currValue + 1;
-
-    return { counterName, success: true, value: this.#counters[counterName] };
+    return { success: true, body: counterName, error: "" };
   }
 }

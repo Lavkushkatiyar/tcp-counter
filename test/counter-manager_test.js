@@ -3,39 +3,30 @@ import { beforeEach, describe, it } from "@std/testing/bdd";
 import { CounterStore } from "../src/counter-manager.js";
 
 describe("counterClass : branch of testing of counter creation ", () => {
-  const counter_name = "day";
+  const counterName = "day";
   let counter;
 
   beforeEach(() => {
-    counter = new CounterStore();
+    counter = new CounterStore({});
   });
 
-  it("create:  will create  the counter with given name ", () => {
-    const { success } = counter.create(counter_name);
-    assertEquals(success, true);
+  it("create:  will create  the counter with given name  ", () => {
+    const response = counter.create(counterName);
+    assertEquals(response.success, true);
   });
 
-  it("create:  will initialize the counter with value 0", () => {
-    const { value } = counter.create(counter_name);
-    assertEquals(value, 0);
-  });
-});
-describe("counterClass : branch of testing of increment operations ", () => {
-  const counter_name = "day";
-  let counter;
-
-  beforeEach(() => {
-    counter = new CounterStore();
-    counter.create(counter_name);
+  it("create:  will response with error if the counter is undefined  ", () => {
+    const errMessage = `counterName is undefined`;
+    const response = counter.create();
+    assertEquals(response.success, false);
+    assertEquals(response.error, errMessage);
   });
 
-  it("inc:  returns success true on completion ", () => {
-    const { success } = counter.inc(counter_name);
-    assertEquals(success, true);
-  });
-
-  it("inc:  increases current value by 1 ", () => {
-    const { value } = counter.inc(counter_name);
-    assertEquals(value, 1);
+  it("create:  will response with error if the counter is already exist  ", () => {
+    const errMessage = `counter ${counterName} already exist`;
+    counter.create(counterName);
+    const response = counter.create(counterName);
+    assertEquals(response.success, false);
+    assertEquals(response.error, errMessage);
   });
 });
