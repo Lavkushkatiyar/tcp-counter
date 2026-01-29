@@ -24,8 +24,14 @@ finds the counter in the object and increment the value by 1
 # function to implement in server
 
 ```js
-Server() ----
+server() ----
+ 1 create a listener to establish the connection from the user 
 
+ 2 .get the request  from an agent
+
+ 3 . handle the request of the user 
+ 
+ functions 
  1 . create(counter_name) 
  -> it will create a counter
 
@@ -41,3 +47,5 @@ sender will send command
 2. To increment the command would be 
 - increment <counter_name >
 ```
+
+# server ->
