@@ -9,7 +9,7 @@ const listener = Deno.listen({
 });
 
 const formatResponse = (response) =>
-  `Created : ${response.success}  value : ${response.value}\n`;
+  `counter : ${response.counterName}  created : ${response.success}  value : ${response.value}\n`;
 
 const echoResponse = async (connection, response) => {
   if (response !== undefined) {
@@ -31,7 +31,9 @@ const handleRequest = (request, counterStore) => {
   const decodedRequest = decoder.decode(request);
 
   const [command, args] = decodedRequest.split(" ");
-
+  if (command === undefined || args === undefined) {
+    return;
+  }
   const counterName = args.trim();
 
   switch (command) {
@@ -44,6 +46,7 @@ const handleRequest = (request, counterStore) => {
     default:
       break;
   }
+  return true;
 };
 
 const handleConnection = async (connection) => {
@@ -63,7 +66,11 @@ for await (const connection of listener) {
 
   while (true) {
     const { request } = await handleConnection(connection);
-    console.log(request);
+
+    if (decoder.decode(request).trim() === "exit") {
+      connection.write(encoder.encode("connection terminated"));
+      break;
+    }
 
     const response = handleRequest(request, counterStore);
 

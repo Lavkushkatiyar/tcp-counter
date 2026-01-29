@@ -8,7 +8,7 @@ export class CounterStore {
   create(counterName) {
     this.#counters[counterName] = 0;
 
-    return { success: true, value: this.#counters[counterName] };
+    return { counterName, success: true, value: this.#counters[counterName] };
   }
 
   increment(counterName) {
@@ -16,6 +16,6 @@ export class CounterStore {
 
     this.#counters[counterName] = currValue + 1;
 
-    return { success: true, value: this.#counters[counterName] };
+    return { counterName, success: true, value: this.#counters[counterName] };
   }
 }
