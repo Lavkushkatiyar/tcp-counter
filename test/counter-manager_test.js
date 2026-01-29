@@ -1,6 +1,6 @@
 import { assertEquals } from "@std/assert";
 import { beforeEach, describe, it } from "@std/testing/bdd";
-import { CounterStore } from "../counter-manager.js";
+import { CounterStore } from "../src/counter-manager.js";
 
 describe("counterClass : branch of testing of counter creation ", () => {
   const counter_name = "day";
