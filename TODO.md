@@ -98,6 +98,7 @@ testCases
 
 ---
 [✅] list(counterName)
+
 [✅] i have to test success when counters exist
 
 [✅] i have to test list returns all created counters
@@ -106,7 +107,20 @@ testCases
 
 [✅] i have to test success when no counters exist
 
+
+---
+delete(counterName)
+
+[✅] i have to test success when counter exists
+
+[✅] i have to test counter is actually removed after delete by listing counters.
+
+[✅] i have to test error when counter does not exist
+
+[✅] i have to test delete called again on same counter (double delete case)
+
 ****
+
 
 
 # response Type

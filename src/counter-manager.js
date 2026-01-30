@@ -10,7 +10,7 @@ export class CounterStore {
       return {
         success: false,
         body: counterName,
-        error: `counterName is undefined`,
+        error: `Error: counterName is undefined`,
       };
     }
 
@@ -18,7 +18,7 @@ export class CounterStore {
       return {
         success: false,
         body: counterName,
-        error: `counter ${counterName} already exist`,
+        error: `Error: counter ${counterName} already exist`,
       };
     }
 
@@ -32,7 +32,7 @@ export class CounterStore {
       return {
         success: false,
         body: counterName,
-        error: "Counter name is undefined",
+        error: "Error: Counter name is undefined",
       };
     }
 
@@ -40,7 +40,7 @@ export class CounterStore {
       return {
         success: false,
         body: counterName,
-        error: `Counter ${counterName} does not exist`,
+        error: `Error: Counter ${counterName} does not exist`,
       };
     }
 
@@ -57,12 +57,28 @@ export class CounterStore {
       return {
         success: false,
         body: "",
-        error: `No counters available`,
+        error: `Error: No counters available`,
       };
     }
     return {
       success: true,
       body: this.#counters,
+      error: "",
+    };
+  }
+  delete(counterName) {
+    if (!(counterName in this.#counters)) {
+      return {
+        success: false,
+        body: "",
+        error: `Error: Counter ${counterName} does not exist`,
+      };
+    }
+    delete this.#counters[counterName];
+
+    return {
+      success: true,
+      body: counterName,
       error: "",
     };
   }
