@@ -120,6 +120,15 @@ delete(counterName)
 [✅] i have to test delete called again on same counter (double delete case)
 
 ****
+get(counterName)
+
+[✅]i have to test success when counter exists
+
+[✅]i have to test returned value is correct (after create and increments)
+
+[✅] i have to test error when counter does not exist
+
+[✅] i have to test behavior when counterName is undefined
 
 
 

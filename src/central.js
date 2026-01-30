@@ -54,7 +54,7 @@ const startTcpServer = async () => {
   const counterStore = new CounterStore({});
   console.log("server Started : ");
   for await (const connection of listener) {
-    console.log(`connection Started :`);
+    console.log(`connection establish :`);
     handleConnection(connection, counterStore);
   }
 };

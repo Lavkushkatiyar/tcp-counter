@@ -4,12 +4,11 @@ export class CounterStore {
   constructor(counters) {
     this.#counters = counters;
   }
-  //  creates an object an remove inconsistency
+
   create(counterName) {
     if (counterName === undefined) {
       return {
         success: false,
-        body: counterName,
         error: `Error: counterName is undefined`,
       };
     }
@@ -17,21 +16,28 @@ export class CounterStore {
     if ((counterName in this.#counters)) {
       return {
         success: false,
-        body: counterName,
         error: `Error: counter ${counterName} already exist`,
       };
     }
 
     this.#counters[counterName] = 0;
 
-    return { success: true, body: counterName, error: "" };
+    const counterData = {
+      counterName,
+      value: this.#counters[counterName],
+    };
+
+    return { success: true, body: counterData };
   }
 
   inc(counterName) {
+    const counterData = {
+      counterName,
+      value: this.#counters[counterName],
+    };
     if (!counterName) {
       return {
         success: false,
-        body: counterName,
         error: "Error: Counter name is undefined",
       };
     }
@@ -39,7 +45,6 @@ export class CounterStore {
     if (!(counterName in this.#counters)) {
       return {
         success: false,
-        body: counterName,
         error: `Error: Counter ${counterName} does not exist`,
       };
     }
@@ -48,8 +53,7 @@ export class CounterStore {
 
     return {
       success: true,
-      body: counterName,
-      error: "",
+      body: counterData,
     };
   }
 
@@ -57,22 +61,23 @@ export class CounterStore {
     if (Object.keys(this.#counters).length === 0) {
       return {
         success: false,
-        body: "",
         error: `Error: No counters available`,
       };
     }
     return {
       success: true,
       body: this.#counters,
-      error: "",
     };
   }
 
   deleteCounter(counterName) {
+    const counterData = {
+      counterName,
+      value: this.#counters[counterName],
+    };
     if (!(counterName in this.#counters)) {
       return {
         success: false,
-        body: "",
         error: `Error: Counter ${counterName} does not exist`,
       };
     }
@@ -80,8 +85,32 @@ export class CounterStore {
 
     return {
       success: true,
-      body: counterName,
-      error: "",
+      body: counterData,
+    };
+  }
+
+  get(counterName) {
+    const counterData = {
+      counterName,
+      value: this.#counters[counterName],
+    };
+    if (counterName in this.#counters) {
+      return {
+        success: true,
+        body: counterData,
+      };
+    }
+
+    if (counterName === undefined) {
+      return {
+        success: false,
+        error: `Error: Counter is undefined`,
+      };
+    }
+
+    return {
+      success: false,
+      error: `Error: Counter ${counterName} does not exist`,
     };
   }
 }
