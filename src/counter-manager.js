@@ -52,4 +52,18 @@ export class CounterStore {
       error: "",
     };
   }
+  list() {
+    if (Object.keys(this.#counters).length === 0) {
+      return {
+        success: false,
+        body: "",
+        error: `No counters available`,
+      };
+    }
+    return {
+      success: true,
+      body: this.#counters,
+      error: "",
+    };
+  }
 }

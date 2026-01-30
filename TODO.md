@@ -34,7 +34,7 @@ inc ( counterName ) -> increments the value of a counter
 
 get( counterName ) -> will give the value of provide counter
 
-list ( counterName ) -> list all existing counters with the values
+list () -> list all existing counters with the values
 
 delete ( counterName )
 ```
@@ -60,7 +60,7 @@ delete ( counterName )
 
   -> displays the value of counter format -> counterName : value
 
-- list<counterName > -> displays the list of available lists -> listing format
+- list -> displays the list of available lists -> listing format
   : counterName : value
 
 - exit simple closes the connections with the server
@@ -91,14 +91,22 @@ testCases
 
 [✅] i have to test it will respond with error if the counter does not exist (error text: `counter counterName doesn't exist`)
 [✅] i have to test it will increment an existing counter and return success (response: `{ success: true, body: counterName, error: "" }`)
-[✅] i have to test successive increments still return success (stateful behaviour)
-
+[✅] i have to test successive increments still return success (stateful)
 
 [✅] i have to test calling without a name returns `counter undefined doesn't exist` 
 
 
 ---
+[✅] list(counterName)
+[✅] i have to test success when counters exist
 
+[✅] i have to test list returns all created counters
+
+[✅] i have to test list after incrementing counters.
+
+[✅] i have to test success when no counters exist
+
+****
 
 
 # response Type

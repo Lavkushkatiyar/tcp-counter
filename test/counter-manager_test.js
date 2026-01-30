@@ -89,3 +89,38 @@ describe("counterClass : branch of testing of counter increment (inc)", () => {
     );
   });
 });
+
+describe("counterClass : branch of testing of list counter ", () => {
+  let existingCounterName;
+  let counterStore;
+
+  beforeEach(() => {
+    counterStore = new CounterStore({});
+    existingCounterName = "day";
+  });
+
+  it("list: will respond with all the counters available", () => {
+    counterStore.create(existingCounterName);
+    const listResponse = counterStore.list();
+
+    assertEquals(listResponse.success, true);
+    assertEquals(listResponse.body, { [existingCounterName]: 0 });
+  });
+
+  it("list: will respond with incremented values of the available counters ", () => {
+    counterStore.create(existingCounterName);
+    counterStore.inc(existingCounterName);
+    const listResponse = counterStore.list();
+
+    assertEquals(listResponse.success, true);
+    assertEquals(listResponse.body, { [existingCounterName]: 1 });
+  });
+
+  it("list: will give an error message when no counters exist ", () => {
+    const listResponse = counterStore.list();
+    const errorMessage = "No counters available";
+    assertEquals(listResponse.success, false);
+    assertEquals(listResponse.body, "");
+    assertEquals(listResponse.error, errorMessage);
+  });
+});
