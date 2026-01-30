@@ -1,10 +1,10 @@
 export class CounterStore {
   #counters;
 
-  constructor(memory) {
-    this.#counters = memory;
+  constructor(counters) {
+    this.#counters = counters;
   }
-
+  //  creates an object an remove inconsistency
   create(counterName) {
     if (counterName === undefined) {
       return {
@@ -48,10 +48,11 @@ export class CounterStore {
 
     return {
       success: true,
-      body: { name: counterName },
+      body: counterName,
       error: "",
     };
   }
+
   list() {
     if (Object.keys(this.#counters).length === 0) {
       return {
@@ -66,7 +67,8 @@ export class CounterStore {
       error: "",
     };
   }
-  delete(counterName) {
+
+  deleteCounter(counterName) {
     if (!(counterName in this.#counters)) {
       return {
         success: false,

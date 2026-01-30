@@ -2,170 +2,170 @@ import { assertEquals } from "@std/assert";
 import { beforeEach, describe, it } from "@std/testing/bdd";
 import { CounterStore } from "../src/counter-manager.js";
 
-describe("counterClass : branch of testing of counter creation ", () => {
-  const counterName = "day";
-  let counter;
+describe("Counter Store", () => {
+  describe("create", () => {
+    const counterName = "day";
+    let counter;
 
-  beforeEach(() => {
-    counter = new CounterStore({});
+    beforeEach(() => {
+      counter = new CounterStore({});
+    });
+
+    it("should create  the counter with given name  ", () => {
+      const response = counter.create(counterName);
+      assertEquals(response.success, true);
+    });
+
+    it("should response with error if the counter is undefined  ", () => {
+      const errMessage = `Error: counterName is undefined`;
+      const response = counter.create();
+      assertEquals(response.success, false);
+      assertEquals(response.error, errMessage);
+    });
+
+    it("should response with error if the counter is already exist  ", () => {
+      const errMessage = `Error: counter ${counterName} already exist`;
+      counter.create(counterName);
+      const response = counter.create(counterName);
+      assertEquals(response.success, false);
+      assertEquals(response.error, errMessage);
+    });
+    it("should response with format (success,body,error)", () => {
+      const responseObject = { success: true, body: counterName, error: "" };
+      const response = counter.create(counterName);
+      assertEquals(response, responseObject);
+    });
   });
 
-  it("create:  will create  the counter with given name  ", () => {
-    const response = counter.create(counterName);
-    assertEquals(response.success, true);
+  describe("increment (inc)", () => {
+    const existingCounterName = "day";
+    const nonExistingCounterName = "month";
+    let counterStore;
+
+    beforeEach(() => {
+      counterStore = new CounterStore({});
+    });
+
+    it(" should respond with error if the counter does not exist", () => {
+      const incrementResponse = counterStore.inc(nonExistingCounterName);
+
+      const errMessage =
+        `Error: Counter ${nonExistingCounterName} does not exist`;
+
+      assertEquals(incrementResponse.success, false);
+      assertEquals(incrementResponse.error, errMessage);
+    });
+
+    it(" should increment an existing counter and return success", () => {
+      counterStore.create(existingCounterName);
+
+      const incrementResponse = counterStore.inc(existingCounterName);
+
+      assertEquals(incrementResponse.success, true);
+      assertEquals(incrementResponse.body, existingCounterName);
+    });
+
+    it(" should allow multiple increments on the same counter", () => {
+      counterStore.create(existingCounterName);
+
+      const firstIncrementResponse = counterStore.inc(existingCounterName);
+      const secondIncrementResponse = counterStore.inc(existingCounterName);
+      const thirdIncrementResponse = counterStore.inc(existingCounterName);
+
+      assertEquals(firstIncrementResponse.success, true);
+      assertEquals(secondIncrementResponse.success, true);
+      assertEquals(thirdIncrementResponse.success, true);
+    });
+
+    it(" calling without a name returns 'undefined doesn't exist' error", () => {
+      const incrementResponse = counterStore.inc();
+
+      const errMessage = `Error: Counter name is undefined`;
+      assertEquals(incrementResponse.success, false);
+      assertEquals(incrementResponse.body, undefined);
+      assertEquals(incrementResponse.error, errMessage);
+    });
   });
 
-  it("create:  will response with error if the counter is undefined  ", () => {
-    const errMessage = `Error: counterName is undefined`;
-    const response = counter.create();
-    assertEquals(response.success, false);
-    assertEquals(response.error, errMessage);
+  describe("list", () => {
+    let existingCounterName;
+    let counterStore;
+
+    beforeEach(() => {
+      counterStore = new CounterStore({});
+      existingCounterName = "day";
+    });
+
+    it(" should respond with all the counters available", () => {
+      counterStore.create(existingCounterName);
+      const listResponse = counterStore.list();
+
+      assertEquals(listResponse.success, true);
+      assertEquals(listResponse.body, { [existingCounterName]: 0 });
+    });
+
+    it(" should respond with incremented values of the available counters ", () => {
+      counterStore.create(existingCounterName);
+      counterStore.inc(existingCounterName);
+      const listResponse = counterStore.list();
+
+      assertEquals(listResponse.success, true);
+      assertEquals(listResponse.body, { [existingCounterName]: 1 });
+    });
+
+    it(" should give an error message when no counters exist ", () => {
+      const listResponse = counterStore.list();
+      const errorMessage = "Error: No counters available";
+      assertEquals(listResponse.success, false);
+      assertEquals(listResponse.body, "");
+      assertEquals(listResponse.error, errorMessage);
+    });
   });
 
-  it("create:  will response with error if the counter is already exist  ", () => {
-    const errMessage = `Error: counter ${counterName} already exist`;
-    counter.create(counterName);
-    const response = counter.create(counterName);
-    assertEquals(response.success, false);
-    assertEquals(response.error, errMessage);
-  });
-  it("create:  will response with format (success,body,error)", () => {
-    const responseObject = { success: true, body: counterName, error: "" };
-    const response = counter.create(counterName);
-    assertEquals(response, responseObject);
-  });
-});
+  describe("delete", () => {
+    let dayCounter;
+    let counterStore;
 
-describe("counterClass : branch of testing of counter increment (inc)", () => {
-  const existingCounterName = "day";
-  const nonExistingCounterName = "month";
-  let counterStore;
+    beforeEach(() => {
+      counterStore = new CounterStore({});
+      dayCounter = "day";
+    });
 
-  beforeEach(() => {
-    counterStore = new CounterStore({});
-  });
+    it("should delete response success after deleting a counter ", () => {
+      counterStore.create(dayCounter);
+      const deleteResponse = counterStore.deleteCounter(dayCounter);
 
-  it("inc: will respond with error if the counter does not exist", () => {
-    const incrementResponse = counterStore.inc(nonExistingCounterName);
+      assertEquals(deleteResponse.success, true);
+      assertEquals(deleteResponse.body, dayCounter);
+    });
 
-    const errMessage =
-      `Error: Counter ${nonExistingCounterName} does not exist`;
+    it("listing counter to verify delete", () => {
+      counterStore.create(dayCounter);
+      const deleteResponse = counterStore.deleteCounter(dayCounter);
+      const listResponse = counterStore.list();
+      assertEquals(deleteResponse.success, true);
+      assertEquals(listResponse.body, "");
+    });
 
-    assertEquals(incrementResponse.success, false);
-    assertEquals(incrementResponse.body, nonExistingCounterName);
+    it("should response with error if counter doesn't exist", () => {
+      const deleteResponse = counterStore.deleteCounter(dayCounter);
 
-    assertEquals(incrementResponse.error, errMessage);
-  });
+      const errorMessage = `Error: Counter ${dayCounter} does not exist`;
 
-  it("inc: will increment an existing counter and return success", () => {
-    counterStore.create(existingCounterName);
+      assertEquals(deleteResponse.success, false);
+      assertEquals(deleteResponse.error, errorMessage);
+    });
+    it("should response with error if deleting same counter twice", () => {
+      counterStore.create(dayCounter);
 
-    const incrementResponse = counterStore.inc(existingCounterName);
+      const deleteResponse1 = counterStore.deleteCounter(dayCounter);
+      const deleteResponse2 = counterStore.deleteCounter(dayCounter);
 
-    assertEquals(incrementResponse.success, true);
-    assertEquals(incrementResponse.body, { name: existingCounterName });
-  });
+      const errorMessage = `Error: Counter ${dayCounter} does not exist`;
 
-  it("inc: should allow multiple increments on the same counter", () => {
-    counterStore.create(existingCounterName);
-
-    const firstIncrementResponse = counterStore.inc(existingCounterName);
-    const secondIncrementResponse = counterStore.inc(existingCounterName);
-    const thirdIncrementResponse = counterStore.inc(existingCounterName);
-
-    assertEquals(firstIncrementResponse.success, true);
-    assertEquals(secondIncrementResponse.success, true);
-    assertEquals(thirdIncrementResponse.success, true);
-  });
-
-  it("inc: calling without a name returns 'undefined doesn't exist' error", () => {
-    const incrementResponse = counterStore.inc();
-
-    const errMessage = `Error: Counter name is undefined`;
-    assertEquals(incrementResponse.success, false);
-    assertEquals(incrementResponse.body, undefined);
-    assertEquals(incrementResponse.error, errMessage);
-  });
-});
-
-describe("counterClass : branch of testing of list counter ", () => {
-  let existingCounterName;
-  let counterStore;
-
-  beforeEach(() => {
-    counterStore = new CounterStore({});
-    existingCounterName = "day";
-  });
-
-  it("list: will respond with all the counters available", () => {
-    counterStore.create(existingCounterName);
-    const listResponse = counterStore.list();
-
-    assertEquals(listResponse.success, true);
-    assertEquals(listResponse.body, { [existingCounterName]: 0 });
-  });
-
-  it("list: will respond with incremented values of the available counters ", () => {
-    counterStore.create(existingCounterName);
-    counterStore.inc(existingCounterName);
-    const listResponse = counterStore.list();
-
-    assertEquals(listResponse.success, true);
-    assertEquals(listResponse.body, { [existingCounterName]: 1 });
-  });
-
-  it("list: will give an error message when no counters exist ", () => {
-    const listResponse = counterStore.list();
-    const errorMessage = "Error: No counters available";
-    assertEquals(listResponse.success, false);
-    assertEquals(listResponse.body, "");
-    assertEquals(listResponse.error, errorMessage);
-  });
-});
-
-describe("counterClass : branch of testing of delete counter ", () => {
-  let dayCounter;
-  let counterStore;
-
-  beforeEach(() => {
-    counterStore = new CounterStore({});
-    dayCounter = "day";
-  });
-
-  it("delete : will delete response success after deleting a counter ", () => {
-    counterStore.create(dayCounter);
-    const deleteResponse = counterStore.delete(dayCounter);
-
-    assertEquals(deleteResponse.success, true);
-    assertEquals(deleteResponse.body, dayCounter);
-  });
-
-  it("delete : listing counter to verify delete", () => {
-    counterStore.create(dayCounter);
-    const deleteResponse = counterStore.delete(dayCounter);
-    const listResponse = counterStore.list();
-    assertEquals(deleteResponse.success, true);
-    assertEquals(listResponse.body, "");
-  });
-
-  it("delete : will response with error if counter doesn't exist", () => {
-    const deleteResponse = counterStore.delete(dayCounter);
-
-    const errorMessage = `Error: Counter ${dayCounter} does not exist`;
-
-    assertEquals(deleteResponse.success, false);
-    assertEquals(deleteResponse.error, errorMessage);
-  });
-  it("delete : will response with error if deleting same counter twice", () => {
-    counterStore.create(dayCounter);
-
-    const deleteResponse1 = counterStore.delete(dayCounter);
-    const deleteResponse2 = counterStore.delete(dayCounter);
-
-    const errorMessage = `Error: Counter ${dayCounter} does not exist`;
-
-    assertEquals(deleteResponse1.success, true);
-    assertEquals(deleteResponse2.success, false);
-    assertEquals(deleteResponse2.error, errorMessage);
+      assertEquals(deleteResponse1.success, true);
+      assertEquals(deleteResponse2.success, false);
+      assertEquals(deleteResponse2.error, errorMessage);
+    });
   });
 });
