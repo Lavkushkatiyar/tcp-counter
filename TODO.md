@@ -142,6 +142,8 @@ get(counterName)
 [✅]2 . send the mentioned requests
 [✅]3 . log the response 
 
+ []4 . parse the response to display it in json format to increase consistency .
+
 
 
 # response Type

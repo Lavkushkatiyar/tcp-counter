@@ -1,3 +1,5 @@
+// rename the value to CounterValue
+
 export class CounterStore {
   #counters;
 

@@ -44,7 +44,7 @@ const handleConnection = async (connection, counterStore) => {
     }
 
     const response = await handleRequest(request, counterStore);
-    connection.write(encoder.encode(JSON.stringify(response) + "\n"));
+    await connection.write(encoder.encode(JSON.stringify(response)));
   }
 };
 

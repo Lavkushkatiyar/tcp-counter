@@ -1,11 +1,44 @@
-const decoder = new TextDecoder();
-const encoder = new TextEncoder();
+const textDecoder = new TextDecoder();
+const textEncoder = new TextEncoder();
 
-const agent = await Deno.connect({
+const tcpClient = await Deno.connect({
   hostname: "127.0.0.1",
   port: 8001,
   transport: "tcp",
 });
+
+const formatCountersList = (counters) => {
+  const lines = [];
+  for (const [name, value] of Object.entries(counters)) {
+    lines.push(`${name} : ${value}\n`);
+  }
+  return lines.join("");
+};
+
+const responseTemplates = {
+  create: ({ counterName }) => `Counter ${counterName} created\n`,
+  inc: ({ counterName }) => `Counter ${counterName} incremented\n`,
+  get: ({ counterName, CounterValue }) =>
+    `Counter ${counterName} : ${CounterValue}\n`,
+  delete: ({ counterName }) => `Counter ${counterName} deleted\n`,
+  list: (counters) => formatCountersList(counters),
+};
+
+const formatServerResponse = ({ body }, requestType) => {
+  return responseTemplates[requestType](body);
+};
+
+const handleServerResponse = async (serverMessage, request) => {
+  const response = JSON.parse(serverMessage);
+
+  if (response.success) {
+    const requestType = request.split(" ")[0];
+
+    const outputMessage = formatServerResponse(response, requestType);
+
+    await Deno.stdout.write(textEncoder.encode(outputMessage));
+  }
+};
 
 const requests = [
   "create day",
@@ -13,22 +46,22 @@ const requests = [
   "inc day",
   "create day2",
   "inc day2",
+  "list",
   "exit",
 ];
 
 for (const request of requests) {
-  const buf = new Uint8Array(1024);
-  const encodedReq = encoder.encode(request);
-  await agent.write(encodedReq);
+  const buffer = new Uint8Array(1024);
+  const encodedRequest = textEncoder.encode(request);
+  await tcpClient.write(encodedRequest);
 
-  if (encodedReq === "exit") {
-    agent.close();
+  if (request === "exit") {
+    tcpClient.close();
     break;
   }
 
-  await agent.read(buf);
+  const readBytes = await tcpClient.read(buffer);
+  const messageText = textDecoder.decode(buffer.subarray(0, readBytes));
 
-  console.log(request);
-
-  console.log(decoder.decode(buf));
+  await handleServerResponse(messageText, request);
 }
