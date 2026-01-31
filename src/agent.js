@@ -37,6 +37,8 @@ const handleServerResponse = async (serverMessage, request) => {
     const outputMessage = formatServerResponse(response, requestType);
 
     await Deno.stdout.write(textEncoder.encode(outputMessage));
+  } else {
+    await Deno.stdout.write(textEncoder.encode(response.error));
   }
 };
 
