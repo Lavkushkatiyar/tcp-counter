@@ -131,6 +131,10 @@ get(counterName)
 [✅] i have to test behavior when counterName is undefined
 
 
+[] hookup the get function to main and test it using telnet .
+
+
+
 
 # response Type
 

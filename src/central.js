@@ -12,12 +12,15 @@ const deleteCounter = (counterStore, counterName) =>
 
 const list = (counterStore) => counterStore.list();
 
+const get = (counterStore, counterName) => counterStore.get(counterName);
+
 const handleRequest = (request, counterStore) => {
   const requestHandlers = {
     create: create,
     inc: inc,
     delete: deleteCounter,
     list: list,
+    get: get,
   };
 
   const [command, parameter] = request.split(" ");
