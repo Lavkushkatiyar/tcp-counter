@@ -6,6 +6,9 @@ const BUFFER_SIZE = 1024;
 const decoder = new TextDecoder();
 const encoder = new TextEncoder();
 
+const writeStdout = async (message) => {
+  await Deno.stdout.write(encoder.encode(message));
+};
 const create = (counterStore, counterName) => counterStore.create(counterName);
 
 const inc = (counterStore, counterName) => counterStore.inc(counterName);
@@ -25,7 +28,6 @@ const handleRequest = (request, counterStore) => {
     list: list,
     get: get,
   };
-
   const [command, parameter] = request.split(" ");
   const handler = requestHandlers[command];
 
@@ -58,9 +60,10 @@ const listener = Deno.listen({
 
 const startTcpServer = async () => {
   const counterStore = new CounterStore({});
-  console.log("server Started : ");
+  await writeStdout("server Started : ");
+
   for await (const connection of listener) {
-    console.log(`connection established :`);
+    await writeStdout(`connection established :\n`);
     handleConnection(connection, counterStore);
   }
 };

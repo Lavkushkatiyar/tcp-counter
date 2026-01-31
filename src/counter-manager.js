@@ -1,5 +1,6 @@
-// rename the value to CounterValue
-
+// rename the counterValue to CounterValue
+// parse the list {
+//}
 export class CounterStore {
   #counters;
 
@@ -26,7 +27,7 @@ export class CounterStore {
 
     const counterData = {
       counterName,
-      value: this.#counters[counterName],
+      counterValue: this.#counters[counterName],
     };
 
     return { success: true, body: counterData };
@@ -51,7 +52,7 @@ export class CounterStore {
 
     const counterData = {
       counterName,
-      value: this.#counters[counterName],
+      counterValue: this.#counters[counterName],
     };
 
     return {
@@ -76,7 +77,7 @@ export class CounterStore {
   deleteCounter(counterName) {
     const counterData = {
       counterName,
-      value: this.#counters[counterName],
+      counterValue: this.#counters[counterName],
     };
     if (!(counterName in this.#counters)) {
       return {
@@ -95,7 +96,7 @@ export class CounterStore {
   get(counterName) {
     const counterData = {
       counterName,
-      value: this.#counters[counterName],
+      counterValue: this.#counters[counterName],
     };
     if (counterName in this.#counters) {
       return {

@@ -1,80 +1,105 @@
-const textDecoder = new TextDecoder();
-const textEncoder = new TextEncoder();
+const decoder = new TextDecoder();
+const encoder = new TextEncoder();
+const PORT = 8001;
+const BUFFER_SIZE = 1024;
+const HOSTNAME = "127.0.0.1";
 
-const tcpClient = await Deno.connect({
-  hostname: "127.0.0.1",
-  port: 8001,
-  transport: "tcp",
-});
-
-const formatCountersList = (counters) => {
-  const lines = [];
-  for (const [name, value] of Object.entries(counters)) {
-    lines.push(`${name} : ${value}\n`);
-  }
-  return lines.join("");
+const sampleRequests = () => {
+  return [
+    "create day",
+    "create day",
+    "create",
+    "inc day",
+    "inc day",
+    "inc unknown",
+    "get day",
+    "get unknown",
+    "create night",
+    "inc night",
+    "get night",
+    "list",
+    "delete day",
+    "delete day",
+    "delete unknown",
+    "list",
+    "delete night",
+    "list",
+    "exit",
+  ];
 };
+
+const writeToStdout = async (message) => {
+  return await Deno.stdout.write(encoder.encode(message));
+};
+
+const formatCountersList = (counters) =>
+  Object.entries(counters)
+    .map(([name, value]) => `${name} : ${value}\n`)
+    .join();
 
 const responseTemplates = {
   create: ({ counterName }) => `Counter ${counterName} created\n`,
   inc: ({ counterName }) => `Counter ${counterName} incremented\n`,
-  get: ({ counterName, CounterValue }) =>
-    `Counter ${counterName} : ${CounterValue}\n`,
+  get: ({ counterName, counterValue }) =>
+    `Counter ${counterName} : ${counterValue}\n`,
   delete: ({ counterName }) => `Counter ${counterName} deleted\n`,
-  list: (counters) => formatCountersList(counters),
+
+  list: formatCountersList,
 };
 
-const formatServerResponse = ({ body }, requestType) => {
-  return responseTemplates[requestType](body);
+const composeMessage = (command, { body }) => {
+  return responseTemplates[command](body);
 };
 
-const handleServerResponse = async (serverMessage, request) => {
-  const response = JSON.parse(serverMessage);
-
+const handleServerResponse = async (request, response) => {
+  await writeToStdout(`request : ${request} , response : `);
+  let message;
   if (response.success) {
-    const requestType = request.split(" ")[0];
+    const command = request.split(" ")[0];
 
-    const outputMessage = formatServerResponse(response, requestType);
-
-    await Deno.stdout.write(textEncoder.encode(outputMessage));
+    message = composeMessage(command, response);
   } else {
-    await Deno.stdout.write(textEncoder.encode(response.error));
+    message = response.error;
+  }
+  await writeToStdout(message);
+};
+
+const connectToServer = async (port, hostname) => {
+  const tcpClient = await Deno.connect({
+    hostname,
+    port,
+    transport: "tcp",
+  });
+
+  return tcpClient;
+};
+
+const handleClientRequest = async (tcpClient, requests) => {
+  const buffer = new Uint8Array(BUFFER_SIZE);
+
+  for (const request of requests) {
+    await tcpClient.write(encoder.encode(request));
+
+    if (request === "exit") {
+      tcpClient.close();
+      break;
+    }
+
+    const readBytes = await tcpClient.read(buffer);
+    const response = decoder.decode(buffer.subarray(0, readBytes));
+    const parsedResponse = JSON.parse(response);
+    await handleServerResponse(request, parsedResponse);
   }
 };
 
-const requests = [
-  "create day",
-  "create day",
-  "inc day",
-  "inc day",
-  "inc unknown",
-  "get day",
-  "get unknown",
-  "create night",
-  "inc night",
-  "get night",
-  "list",
-  "delete day",
-  "delete day",
-  "delete unknown",
-  "list",
-  "delete night",
-  "list",
-  "exit",
-];
-
-for (const request of requests) {
-  const buffer = new Uint8Array(1024);
-  const encodedRequest = textEncoder.encode(request);
-  await tcpClient.write(encodedRequest);
-
-  if (request === "exit") {
-    tcpClient.close();
-    break;
+const main = async (requests) => {
+  let tcpClient;
+  try {
+    tcpClient = await connectToServer(PORT, HOSTNAME);
+    await handleClientRequest(tcpClient, requests);
+  } catch {
+    await writeToStdout(`Connection Failed\n`);
   }
+};
 
-  const readBytes = await tcpClient.read(buffer);
-  const messageText = textDecoder.decode(buffer.subarray(0, readBytes));
-
-  await handleServerResponse(messageText, request);
-}
+await main(sampleRequests());
