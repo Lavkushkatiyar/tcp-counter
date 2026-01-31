@@ -23,8 +23,8 @@
 - [✅] create Directory structure
 - [✅]implement the prototype of central
 - [✅]implement the prototype of agents
-- [] start implementing the central.
-- []implement the functions of central server to handle the agents request
+- [✅] start implementing the central.
+- [✅] implement the functions of central server to handle the agents request
 -
 
 ```js
@@ -143,8 +143,8 @@ get(counterName)
 [✅]3 . log the response 
 
 [✅]4 . parse the response to display it in json format to increase consistency .
-[]5 send all type of request to check the response
-[]6 send all type of request to check the response of error
+[✅]5 send all type of request to check the response
+[✅]6 send all type of request to check the response of error
 
 
 # response Type

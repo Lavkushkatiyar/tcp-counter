@@ -44,10 +44,21 @@ const handleServerResponse = async (serverMessage, request) => {
 
 const requests = [
   "create day",
+  "create day",
   "inc day",
   "inc day",
-  "create day2",
-  "inc day2",
+  "inc unknown",
+  "get day",
+  "get unknown",
+  "create night",
+  "inc night",
+  "get night",
+  "list",
+  "delete day",
+  "delete day",
+  "delete unknown",
+  "list",
+  "delete night",
   "list",
   "exit",
 ];

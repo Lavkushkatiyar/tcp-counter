@@ -1,5 +1,8 @@
 import { CounterStore } from "./counter-manager.js";
 
+const PORT = 8001;
+const BUFFER_SIZE = 1024;
+
 const decoder = new TextDecoder();
 const encoder = new TextEncoder();
 
@@ -34,12 +37,12 @@ const handleRequest = (request, counterStore) => {
 
 const handleConnection = async (connection, counterStore) => {
   while (true) {
-    const buffer = new Uint8Array(1024);
+    const buffer = new Uint8Array(BUFFER_SIZE);
     const numberOfByte = await connection.read(buffer);
     const request = decoder.decode(buffer.slice(0, numberOfByte)).trim();
 
     if (request === "exit") {
-      connection.write(encoder.encode("connection terminated"));
+      await connection.write(encoder.encode("connection terminated"));
       break;
     }
 
@@ -49,7 +52,7 @@ const handleConnection = async (connection, counterStore) => {
 };
 
 const listener = Deno.listen({
-  port: "8001",
+  port: PORT,
   transport: "tcp",
 });
 
@@ -57,7 +60,7 @@ const startTcpServer = async () => {
   const counterStore = new CounterStore({});
   console.log("server Started : ");
   for await (const connection of listener) {
-    console.log(`connection establish :`);
+    console.log(`connection established :`);
     handleConnection(connection, counterStore);
   }
 };
