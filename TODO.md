@@ -130,9 +130,17 @@ get(counterName)
 
 [✅] i have to test behavior when counterName is undefined
 
+[✅] hookup the get function to main and test it using telnet .
 
-[] hookup the get function to main and test it using telnet .
 
+```js
+
+```
+# Agent 
+
+[✅]1. make a connection with the server
+[✅]2 . send the mentioned requests
+[✅]3 . log the response 
 
 
 

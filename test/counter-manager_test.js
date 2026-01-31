@@ -69,6 +69,7 @@ describe("Counter Store", () => {
 
       assertEquals(incrementResponse.success, true);
       assertEquals(incrementResponse.body.counterName, existingCounterName);
+      assertEquals(incrementResponse.body.value, 1);
     });
 
     it(" should allow multiple increments on the same counter", () => {

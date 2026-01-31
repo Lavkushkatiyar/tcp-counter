@@ -31,10 +31,6 @@ export class CounterStore {
   }
 
   inc(counterName) {
-    const counterData = {
-      counterName,
-      value: this.#counters[counterName],
-    };
     if (!counterName) {
       return {
         success: false,
@@ -50,6 +46,11 @@ export class CounterStore {
     }
 
     this.#counters[counterName] += 1;
+
+    const counterData = {
+      counterName,
+      value: this.#counters[counterName],
+    };
 
     return {
       success: true,
