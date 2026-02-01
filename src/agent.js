@@ -1,8 +1,11 @@
-const decoder = new TextDecoder();
-const encoder = new TextEncoder();
-const PORT = 8001;
-const BUFFER_SIZE = 1024;
-const HOSTNAME = "127.0.0.1";
+import {
+  BUFFER_SIZE,
+  decoder,
+  encoder,
+  HOSTNAME,
+  PORT,
+  writeToStdout,
+} from "./utils.js";
 
 const sampleRequests = () => {
   return [
@@ -28,27 +31,22 @@ const sampleRequests = () => {
   ];
 };
 
-const writeToStdout = async (message) => {
-  return await Deno.stdout.write(encoder.encode(message));
-};
-
-const formatCountersList = (counters) =>
-  Object.entries(counters)
+const formatCountersList = (command, { body }) => {
+  return Object.entries(body)
     .map(([name, value]) => `${name} : ${value}\n`)
     .join();
-
+};
 const responseTemplates = {
-  create: ({ counterName }) => `Counter ${counterName} created\n`,
-  inc: ({ counterName }) => `Counter ${counterName} incremented\n`,
-  get: ({ counterName, counterValue }) =>
-    `Counter ${counterName} : ${counterValue}\n`,
-  delete: ({ counterName }) => `Counter ${counterName} deleted\n`,
+  create: (counterName) => `Counter ${counterName} created\n`,
+  inc: (counterName) => `Counter ${counterName} incremented\n`,
+  get: (counterName, response) => `Counter ${counterName} : ${response.body}\n`,
+  delete: (counterName) => `Counter ${counterName} deleted\n`,
 
-  list: formatCountersList,
+  list: (command, response) => formatCountersList(command, response),
 };
 
-const composeMessage = (command, { body }) => {
-  return responseTemplates[command](body);
+const composeMessage = (command, response) => {
+  return responseTemplates[command](command, response);
 };
 
 const handleServerResponse = async (request, response) => {

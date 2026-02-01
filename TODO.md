@@ -166,3 +166,11 @@ get(counterName)
 
 -> main.js will be the top level files -> creates the instance of handlers class
 -> invoke the tcpListener
+
+# refactor of agent
+
+[] refactor the naming convention in the agent.js
+
+[]/* don't take counterName from server in the agent.js */
+
+[] add abstraction by dividing function in different files

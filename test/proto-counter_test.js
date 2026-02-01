@@ -1,6 +1,7 @@
 import { assertEquals } from "@std/assert";
 import { beforeEach, describe, it } from "@std/testing/bdd";
-import { ProtoCounterStore } from "../prototype/proto-counter.js";
+import { ProtoCounterStore } from "../src/prototype/proto-counter.js";
+
 describe("ProtoCounterStore class ", () => {
   describe("create ", () => {
     const counterName = "day";

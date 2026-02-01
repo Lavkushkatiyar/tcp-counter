@@ -1,14 +1,8 @@
 import { CounterStore } from "./counter-manager.js";
+import { BUFFER_SIZE, decoder, encoder, PORT, writeToStdout } from "./utils.js";
 
-const PORT = 8001;
-const BUFFER_SIZE = 1024;
+const isConnectionClosed = (numberOfByte) => numberOfByte === null;
 
-const decoder = new TextDecoder();
-const encoder = new TextEncoder();
-
-const writeStdout = async (message) => {
-  await Deno.stdout.write(encoder.encode(message));
-};
 const create = (counterStore, counterName) => counterStore.create(counterName);
 
 const inc = (counterStore, counterName) => counterStore.inc(counterName);
@@ -43,7 +37,7 @@ const handleConnection = async (connection, counterStore) => {
     const numberOfByte = await connection.read(buffer);
     const request = decoder.decode(buffer.slice(0, numberOfByte)).trim();
 
-    if (request === "exit") {
+    if (request === "exit" || isConnectionClosed(numberOfByte)) {
       await connection.write(encoder.encode("connection terminated"));
       break;
     }
@@ -51,6 +45,7 @@ const handleConnection = async (connection, counterStore) => {
     const response = await handleRequest(request, counterStore);
     await connection.write(encoder.encode(JSON.stringify(response)));
   }
+  connection.close();
 };
 
 const listener = Deno.listen({
@@ -60,10 +55,10 @@ const listener = Deno.listen({
 
 const startTcpServer = async () => {
   const counterStore = new CounterStore({});
-  await writeStdout("server Started : ");
+  await writeToStdout("server Started : ");
 
   for await (const connection of listener) {
-    await writeStdout(`connection established :\n`);
+    await writeToStdout(`connection established :\n`);
     handleConnection(connection, counterStore);
   }
 };

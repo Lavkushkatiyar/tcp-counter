@@ -1,6 +1,3 @@
-// rename the counterValue to CounterValue
-// parse the list {
-//}
 export class CounterStore {
   #counters;
 
@@ -22,15 +19,9 @@ export class CounterStore {
         error: `Error: counter ${counterName} already exist\n`,
       };
     }
-
     this.#counters[counterName] = 0;
 
-    const counterData = {
-      counterName,
-      counterValue: this.#counters[counterName],
-    };
-
-    return { success: true, body: counterData };
+    return { success: true };
   }
 
   inc(counterName) {
@@ -49,16 +40,7 @@ export class CounterStore {
     }
 
     this.#counters[counterName] += 1;
-
-    const counterData = {
-      counterName,
-      counterValue: this.#counters[counterName],
-    };
-
-    return {
-      success: true,
-      body: counterData,
-    };
+    return { success: true };
   }
 
   list() {
@@ -68,17 +50,14 @@ export class CounterStore {
         error: `Error: No counters available\n`,
       };
     }
+
     return {
       success: true,
-      body: this.#counters,
+      body: { ...this.#counters },
     };
   }
 
   deleteCounter(counterName) {
-    const counterData = {
-      counterName,
-      counterValue: this.#counters[counterName],
-    };
     if (!(counterName in this.#counters)) {
       return {
         success: false,
@@ -87,21 +66,14 @@ export class CounterStore {
     }
     delete this.#counters[counterName];
 
-    return {
-      success: true,
-      body: counterData,
-    };
+    return { success: true };
   }
 
   get(counterName) {
-    const counterData = {
-      counterName,
-      counterValue: this.#counters[counterName],
-    };
     if (counterName in this.#counters) {
       return {
         success: true,
-        body: counterData,
+        body: this.#counters[counterName],
       };
     }
 

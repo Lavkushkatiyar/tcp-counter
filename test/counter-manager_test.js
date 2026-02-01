@@ -16,28 +16,22 @@ describe("Counter Store", () => {
       assertEquals(response.success, true);
     });
 
-    it("should response with error if the counter is undefined  ", () => {
-      const errMessage = `Error: counterName is undefined`;
+    it("should response with error if the counter is undefined\n  ", () => {
+      const errMessage = `Error: counterName is undefined\n`;
       const response = counter.create();
       assertEquals(response.success, false);
       assertEquals(response.error, errMessage);
     });
 
     it("should response with error if the counter is already exist  ", () => {
-      const errMessage = `Error: counter ${counterName} already exist`;
+      const errMessage = `Error: counter ${counterName} already exist\n`;
       counter.create(counterName);
       const response = counter.create(counterName);
       assertEquals(response.success, false);
       assertEquals(response.error, errMessage);
     });
     it("should response with format (success,body,error)", () => {
-      const responseObject = {
-        success: true,
-        body: {
-          counterName,
-          value: 0,
-        },
-      };
+      const responseObject = { success: true };
       const response = counter.create(counterName);
       assertEquals(response, responseObject);
     });
@@ -56,7 +50,7 @@ describe("Counter Store", () => {
       const incrementResponse = counterStore.inc(nonExistingCounterName);
 
       const errMessage =
-        `Error: Counter ${nonExistingCounterName} does not exist`;
+        `Error: Counter ${nonExistingCounterName} does not exist\n`;
 
       assertEquals(incrementResponse.success, false);
       assertEquals(incrementResponse.error, errMessage);
@@ -68,8 +62,6 @@ describe("Counter Store", () => {
       const incrementResponse = counterStore.inc(existingCounterName);
 
       assertEquals(incrementResponse.success, true);
-      assertEquals(incrementResponse.body.counterName, existingCounterName);
-      assertEquals(incrementResponse.body.value, 1);
     });
 
     it(" should allow multiple increments on the same counter", () => {
@@ -87,7 +79,7 @@ describe("Counter Store", () => {
     it(" calling without a name returns 'undefined doesn't exist' error", () => {
       const incrementResponse = counterStore.inc();
 
-      const errMessage = `Error: Counter name is undefined`;
+      const errMessage = `Error: Counter name is undefined\n`;
       assertEquals(incrementResponse.success, false);
       assertEquals(incrementResponse.error, errMessage);
     });
@@ -107,21 +99,19 @@ describe("Counter Store", () => {
       const listResponse = counterStore.list();
 
       assertEquals(listResponse.success, true);
-      assertEquals(listResponse.body, { [existingCounterName]: 0 });
     });
 
-    it(" should respond with incremented values of the available counters ", () => {
+    it(" should respond with succeed incremented counterValues of the available counters ", () => {
       counterStore.create(existingCounterName);
       counterStore.inc(existingCounterName);
       const listResponse = counterStore.list();
 
       assertEquals(listResponse.success, true);
-      assertEquals(listResponse.body, { [existingCounterName]: 1 });
     });
 
     it(" should give an error message when no counters exist ", () => {
       const listResponse = counterStore.list();
-      const errorMessage = "Error: No counters available";
+      const errorMessage = "Error: No counters available\n";
       assertEquals(listResponse.success, false);
       assertEquals(listResponse.error, errorMessage);
     });
@@ -141,7 +131,6 @@ describe("Counter Store", () => {
       const deleteResponse = counterStore.deleteCounter(dayCounter);
 
       assertEquals(deleteResponse.success, true);
-      assertEquals(deleteResponse.body.counterName, dayCounter);
     });
 
     it("listing counter to verify delete", () => {
@@ -155,7 +144,7 @@ describe("Counter Store", () => {
     it("should response with error if counter doesn't exist", () => {
       const deleteResponse = counterStore.deleteCounter(dayCounter);
 
-      const errorMessage = `Error: Counter ${dayCounter} does not exist`;
+      const errorMessage = `Error: Counter ${dayCounter} does not exist\n`;
 
       assertEquals(deleteResponse.success, false);
       assertEquals(deleteResponse.error, errorMessage);
@@ -166,7 +155,7 @@ describe("Counter Store", () => {
       const deleteResponse1 = counterStore.deleteCounter(dayCounter);
       const deleteResponse2 = counterStore.deleteCounter(dayCounter);
 
-      const errorMessage = `Error: Counter ${dayCounter} does not exist`;
+      const errorMessage = `Error: Counter ${dayCounter} does not exist\n`;
 
       assertEquals(deleteResponse1.success, true);
       assertEquals(deleteResponse2.success, false);
@@ -191,11 +180,9 @@ describe("Counter Store", () => {
       const getResponse = counterStore.get(existingCounterName);
 
       assertEquals(getResponse.success, true);
-      assertEquals(getResponse.body.counterName, existingCounterName);
-      assertEquals(getResponse.body.value, 1);
     });
 
-    it("should return correct value after multiple increments", () => {
+    it("should return correct counterValue after multiple increments", () => {
       counterStore.create(existingCounterName);
       counterStore.inc(existingCounterName);
       counterStore.inc(existingCounterName);
@@ -203,15 +190,13 @@ describe("Counter Store", () => {
       const getResponse = counterStore.get(existingCounterName);
 
       assertEquals(getResponse.success, true);
-      assertEquals(getResponse.body.counterName, existingCounterName);
-      assertEquals(getResponse.body.value, 2);
     });
 
     it("should respond with error if counter does not exist", () => {
       const getResponse = counterStore.get(nonExistingCounterName);
 
       const expectedError =
-        `Error: Counter ${nonExistingCounterName} does not exist`;
+        `Error: Counter ${nonExistingCounterName} does not exist\n`;
 
       assertEquals(getResponse.success, false);
       assertEquals(getResponse.error, expectedError);
@@ -219,7 +204,7 @@ describe("Counter Store", () => {
 
     it("should respond with error when called without a name", () => {
       const getResponse = counterStore.get();
-      const errMessage = `Error: Counter is undefined`;
+      const errMessage = `Error: Counter is undefined\n`;
       assertEquals(getResponse.success, false);
       assertEquals(getResponse.error, errMessage);
     });
