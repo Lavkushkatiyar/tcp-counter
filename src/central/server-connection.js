@@ -1,4 +1,4 @@
-import { BUFFER_SIZE, decoder, encoder } from "./utils.js";
+import { BUFFER_SIZE, decoder, encoder } from "../utils.js";
 
 import { create, deleteCounter, get, inc, list } from "./counter-commands.js";
 
@@ -18,6 +18,7 @@ const handleRequest = (request, counterStore) => {
   }
   return handler(counterStore, parameter);
 };
+
 const isConnectionClosed = (numberOfByte) => numberOfByte === null;
 
 export const handleConnection = async (connection, counterStore) => {

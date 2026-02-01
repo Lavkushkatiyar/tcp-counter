@@ -176,3 +176,5 @@ get(counterName)
 [✅] add abstraction by dividing function in different files[central.js]
 
 [✅] add abstraction by dividing function in different files[central.js]
+
+[✅] add abstraction by dividing function in different files[agent.js] add

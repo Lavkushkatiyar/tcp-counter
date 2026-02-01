@@ -1,6 +1,6 @@
 import { assertEquals } from "@std/assert";
 import { beforeEach, describe, it } from "@std/testing/bdd";
-import { CounterStore } from "../src/counter-manager.js";
+import { CounterStore } from "../src/central/counter-manager.js";
 
 describe("Counter Store", () => {
   describe("create", () => {
