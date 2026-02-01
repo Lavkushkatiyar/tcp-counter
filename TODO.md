@@ -169,8 +169,10 @@ get(counterName)
 
 # refactor of agent
 
-[] refactor the naming convention in the agent.js
+[✅] refactor the naming convention in the agent.js
 
-[]/* don't take counterName from server in the agent.js */
+[✅]/* don't take counterName from server in the agent.js */
 
-[] add abstraction by dividing function in different files
+[✅] add abstraction by dividing function in different files[central.js]
+
+[✅] add abstraction by dividing function in different files[central.js]
