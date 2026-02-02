@@ -183,4 +183,4 @@ get(counterName)
 
 # tests
 
-[] test for the counter
+[] test for the counter [] write test to test the function

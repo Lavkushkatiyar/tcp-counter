@@ -2,7 +2,7 @@ const decoder = new TextDecoder();
 const encoder = new TextEncoder();
 const BUFFER_SIZE = 1024;
 
-const commands = {
+const commandMethodMap = {
   create: "create",
   inc: "inc",
   delete: "deleteCounter",
@@ -10,14 +10,14 @@ const commands = {
   get: "get",
 };
 
-const handleRequest = (request, counterStore) => { // test this fn
-  const [command, parameter] = request.split(" ");
+export const handleRequest = (request, counterStore) => { //
+  const { command, parameter } = request;
 
-  if (!(command in commands)) {
+  if (!(command in commandMethodMap)) {
     return { success: false, error: `Invalid command` };
   }
 
-  return counterStore[commands[command]](parameter);
+  return counterStore[commandMethodMap[command]](parameter);
 };
 
 const closeConnection = async (connection) => {
@@ -34,9 +34,9 @@ export const handleConnection = async (connection, counterStore) => {
 
   while (true) {
     const bytesRead = await connection.read(buffer);
-    const request = decoder.decode(buffer.subarray(0, bytesRead));
+    const request = JSON.parse(decoder.decode(buffer.subarray(0, bytesRead)));
 
-    if (request === "exit" || bytesRead === null) {
+    if (request.command === "exit" || bytesRead === null) {
       await closeConnection(connection);
       return;
     }

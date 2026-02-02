@@ -6,6 +6,11 @@ const PORT = 8001;
 const BUFFER_SIZE = 1024;
 const HOSTNAME = "127.0.0.1";
 
+const parser = (request) => {
+  const [command, parameter] = request.split(" ");
+  return { command, parameter };
+};
+
 const handleResponse = (request, response) => {
   const [command, counterName] = request.split(" ");
   const message = response.success
@@ -25,13 +30,14 @@ const readResponse = async (client) => {
 const handleRequest = async (client) => {
   while (true) {
     const request = prompt("Enter Request");
+    const parsedRequest = parser(request);
 
-    await client.write(encoder.encode(request));
+    await client.write(encoder.encode(JSON.stringify(parsedRequest)));
 
     const response = await readResponse(client);
     handleResponse(request, response);
 
-    if (request === "exit") {
+    if (parsedRequest.command === "exit") {
       client.close();
       return;
     }
