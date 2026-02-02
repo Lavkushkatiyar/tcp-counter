@@ -1,4 +1,6 @@
-import { BUFFER_SIZE, decoder, encoder } from "../utils.js";
+const decoder = new TextDecoder();
+const encoder = new TextEncoder();
+const BUFFER_SIZE = 1024;
 
 import { create, deleteCounter, get, inc, list } from "./counter-commands.js";
 
@@ -13,7 +15,7 @@ const handleRequest = (request, counterStore) => {
   const [command, parameter] = request.split(" ");
   const handler = requestHandlers[command];
 
-  if (!handler) {
+  if (handler === undefined) {
     return `Invalid command`;
   }
   return handler(counterStore, parameter);
@@ -29,7 +31,7 @@ export const handleConnection = async (connection, counterStore) => {
 
     if (request === "exit" || isConnectionClosed(numberOfByte)) {
       await connection.write(encoder.encode("connection terminated"));
-      break;
+      break; // do i have to return ?
     }
 
     const response = await handleRequest(request, counterStore);

@@ -1,16 +1,14 @@
-import {
-  BUFFER_SIZE,
-  decoder,
-  encoder,
-  HOSTNAME,
-  PORT,
-  writeToStdout,
-} from "../utils.js";
 import { composeMessage } from "./response-format.js";
 import { sampleRequests } from "./sample-request.js";
 
+const decoder = new TextDecoder();
+const encoder = new TextEncoder();
+const PORT = 8001;
+const BUFFER_SIZE = 1024;
+const HOSTNAME = "127.0.0.1";
+
 const handleServerResponse = async (request, response) => {
-  await writeToStdout(`request : ${request} , response : `);
+  await console.log(`request : ${request} , response : `);
   let message = response.error;
 
   if (response.success) {
@@ -18,7 +16,7 @@ const handleServerResponse = async (request, response) => {
     message = composeMessage(command, response);
   }
 
-  await writeToStdout(message);
+  await console.log(message);
 };
 
 const handleClientRequest = async (tcpClient, requests) => {
@@ -55,7 +53,7 @@ const main = async (requests) => {
     tcpClient = await connectToServer(PORT, HOSTNAME);
     await handleClientRequest(tcpClient, requests);
   } catch {
-    await writeToStdout(`Connection Failed\n`);
+    await console.log(`Connection Failed\n`);
   }
 };
 
