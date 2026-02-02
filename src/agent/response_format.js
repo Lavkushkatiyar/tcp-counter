@@ -1,17 +1,17 @@
-const formatCountersList = (command, { body }) => {
-  return Object.entries(body)
+const formatCountersList = (_counterName, { body }) =>
+  Object.entries(body)
     .map(([name, value]) => `${name} : ${value}\n`)
-    .join();
-};
+    .join("");
 
 const responseTemplates = {
   create: (counterName) => `Counter ${counterName} created\n`,
   inc: (counterName) => `Counter ${counterName} incremented\n`,
   get: (counterName, response) => `Counter ${counterName} : ${response.body}\n`,
+
   delete: (counterName) => `Counter ${counterName} deleted\n`,
-  list: (command, response) => formatCountersList(command, response),
+  list: (counterName, response) => formatCountersList(counterName, response),
 };
 
-export const composeMessage = (command, response) => {
-  return responseTemplates[command](command, response);
+export const composeMessage = (command, counterName, response) => {
+  return responseTemplates[command](counterName, response);
 };

@@ -1,6 +1,6 @@
 import { assertEquals } from "@std/assert";
 import { beforeEach, describe, it } from "@std/testing/bdd";
-import { CounterStore } from "../src/central/counter-manager.js";
+import { CounterStore } from "../src/central/counter_manager.js";
 
 describe("Counter Store", () => {
   describe("create", () => {
@@ -195,16 +195,16 @@ describe("Counter Store", () => {
     it("should respond with error if counter does not exist", () => {
       const getResponse = counterStore.get(nonExistingCounterName);
 
-      const expectedError =
+      const errMessage =
         `Error: Counter ${nonExistingCounterName} does not exist\n`;
 
       assertEquals(getResponse.success, false);
-      assertEquals(getResponse.error, expectedError);
+      assertEquals(getResponse.error, errMessage);
     });
 
     it("should respond with error when called without a name", () => {
       const getResponse = counterStore.get();
-      const errMessage = `Error: Counter is undefined\n`;
+      const errMessage = `Error: Counter is not provided\n`;
       assertEquals(getResponse.success, false);
       assertEquals(getResponse.error, errMessage);
     });

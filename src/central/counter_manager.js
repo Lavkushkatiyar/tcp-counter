@@ -32,7 +32,7 @@ export class CounterStore {
       };
     }
 
-    if ((counterName in this.#counters) === undefined) {
+    if (!(counterName in this.#counters)) {
       return {
         success: false,
         error: `Error: Counter ${counterName} does not exist\n`,
@@ -58,7 +58,7 @@ export class CounterStore {
   }
 
   deleteCounter(counterName) {
-    if ((counterName in this.#counters) === undefined) {
+    if (!(counterName in this.#counters)) {
       return {
         success: false,
         error: `Error: Counter ${counterName} does not exist\n`,
@@ -70,23 +70,23 @@ export class CounterStore {
   }
 
   get(counterName) {
-    if (counterName in this.#counters) {
-      return {
-        success: true,
-        body: this.#counters[counterName],
-      };
-    }
-
     if (counterName === undefined) {
       return {
         success: false,
-        error: `Error: Counter is undefined\n`,
+        error: `Error: Counter is not provided\n`,
+      };
+    }
+
+    if (!(counterName in this.#counters)) {
+      return {
+        success: false,
+        error: `Error: Counter ${counterName} does not exist\n`,
       };
     }
 
     return {
-      success: false,
-      error: `Error: Counter ${counterName} does not exist\n`,
+      success: true,
+      body: this.#counters[counterName],
     };
   }
 }
