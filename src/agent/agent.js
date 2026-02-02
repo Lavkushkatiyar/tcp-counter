@@ -11,13 +11,11 @@ import { sampleRequests } from "./sample-request.js";
 
 const handleServerResponse = async (request, response) => {
   await writeToStdout(`request : ${request} , response : `);
-  let message;
+  let message = response.error;
 
   if (response.success) {
     const command = request.split(" ")[0];
     message = composeMessage(command, response);
-  } else {
-    message = response.error;
   }
 
   await writeToStdout(message);
@@ -31,7 +29,7 @@ const handleClientRequest = async (tcpClient, requests) => {
 
     if (request === "exit") {
       tcpClient.close();
-      break;
+      return;
     }
 
     const readBytes = await tcpClient.read(buffer);

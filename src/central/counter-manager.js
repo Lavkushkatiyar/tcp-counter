@@ -25,14 +25,14 @@ export class CounterStore {
   }
 
   inc(counterName) {
-    if (!counterName) {
+    if (counterName === undefined) {
       return {
         success: false,
         error: `Error: Counter name is undefined\n`,
       };
     }
 
-    if (!(counterName in this.#counters)) {
+    if ((counterName in this.#counters) === undefined) {
       return {
         success: false,
         error: `Error: Counter ${counterName} does not exist\n`,
@@ -58,7 +58,7 @@ export class CounterStore {
   }
 
   deleteCounter(counterName) {
-    if (!(counterName in this.#counters)) {
+    if ((counterName in this.#counters) === undefined) {
       return {
         success: false,
         error: `Error: Counter ${counterName} does not exist\n`,
