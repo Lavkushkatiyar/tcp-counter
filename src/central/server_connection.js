@@ -10,22 +10,26 @@ const commandMethodMap = {
   get: "get",
 };
 
-export const handleRequest = (request, counterStore) => { //
-  const { command, parameter } = request;
+export const handleRequest = (request, counterStore) => {
+  const { command, counterName } = request;
 
   if (!(command in commandMethodMap)) {
     return { success: false, error: `Invalid command` };
   }
 
-  return counterStore[commandMethodMap[command]](parameter);
+  return counterStore[commandMethodMap[command]](counterName);
+};
+
+const sendResponse = async (connection, response) => {
+  await connection.write(encoder.encode(JSON.stringify(response)));
 };
 
 const closeConnection = async (connection) => {
-  const terminateResponse = {
+  const terminationResponse = {
     success: false,
     error: "Connection terminated",
   };
-  await connection.write(encoder.encode(JSON.stringify(terminateResponse)));
+  await sendResponse(terminationResponse);
   connection.close();
 };
 
@@ -34,14 +38,20 @@ export const handleConnection = async (connection, counterStore) => {
 
   while (true) {
     const bytesRead = await connection.read(buffer);
+
+    if (bytesRead === null) {
+      connection.close();
+      return;
+    }
+
     const request = JSON.parse(decoder.decode(buffer.subarray(0, bytesRead)));
 
-    if (request.command === "exit" || bytesRead === null) {
+    if (request.command === "exit") {
       await closeConnection(connection);
       return;
     }
 
     const response = await handleRequest(request, counterStore);
-    await connection.write(encoder.encode(JSON.stringify(response)));
+    await sendResponse(connection, response);
   }
 };

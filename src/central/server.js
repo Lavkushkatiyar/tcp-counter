@@ -18,4 +18,4 @@ const startServer = async (port) => {
   }
 };
 
-startServer(PORT);
+await startServer(PORT);

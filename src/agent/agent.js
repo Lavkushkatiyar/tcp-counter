@@ -7,17 +7,16 @@ const BUFFER_SIZE = 1024;
 const HOSTNAME = "127.0.0.1";
 
 const parser = (request) => {
-  const [command, parameter] = request.split(" ");
-  return { command, parameter };
+  const [command, counterName] = request.trim().split(" ");
+  return { command, counterName };
 };
 
-const handleResponse = (request, response) => {
-  const [command, counterName] = request.split(" ");
+const handleResponse = ({ command, counterName }, response) => {
   const message = response.success
     ? composeMessage(command, counterName, response)
     : response.error;
 
-  console.log(message);
+  console.log(`${message}`);
 };
 
 const readResponse = async (client) => {
@@ -29,13 +28,13 @@ const readResponse = async (client) => {
 
 const handleRequest = async (client) => {
   while (true) {
-    const request = prompt("Enter Request");
+    const request = prompt("Enter Request : ");
     const parsedRequest = parser(request);
 
     await client.write(encoder.encode(JSON.stringify(parsedRequest)));
 
     const response = await readResponse(client);
-    handleResponse(request, response);
+    handleResponse(parsedRequest, response);
 
     if (parsedRequest.command === "exit") {
       client.close();
@@ -44,23 +43,24 @@ const handleRequest = async (client) => {
   }
 };
 
-const connectToServer = async (port, hostname) =>
+const connectToServer = async (hostname, port) =>
   await Deno.connect({
     hostname,
     port,
     transport: "tcp",
   });
 
-const main = async (requests) => {
+const main = async (hostname, port) => {
   let client;
 
   try {
-    client = await connectToServer(PORT, HOSTNAME);
+    client = await connectToServer(hostname, port);
   } catch {
     console.log(`Connection Failed`);
+    return;
   }
 
-  await handleRequest(client, requests);
+  await handleRequest(client);
 };
 
-main();
+main(HOSTNAME, PORT);

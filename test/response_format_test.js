@@ -7,7 +7,7 @@ describe("composeMessage ", () => {
     const command = "create";
     const counterName = "day";
     const actualResponse = composeMessage(command, counterName);
-    const expectedResponse = `Counter ${counterName} created\n`;
+    const expectedResponse = `Counter ${counterName} created`;
     assertEquals(actualResponse, expectedResponse);
   });
 
@@ -15,7 +15,7 @@ describe("composeMessage ", () => {
     const command = "inc";
     const counterName = "day";
     const actualResponse = composeMessage(command, counterName);
-    const expectedResponse = `Counter ${counterName} incremented\n`;
+    const expectedResponse = `Counter ${counterName} incremented`;
     assertEquals(actualResponse, expectedResponse);
   });
 
@@ -23,25 +23,25 @@ describe("composeMessage ", () => {
     const command = "delete";
     const counterName = "day";
     const actualResponse = composeMessage(command, counterName);
-    const expectedResponse = `Counter ${counterName} deleted\n`;
+    const expectedResponse = `Counter ${counterName} deleted`;
     assertEquals(actualResponse, expectedResponse);
   });
 
   it("get should return get response", () => {
     const command = "get";
     const counterName = "day";
-    const response = { body: 0 };
+    const response = { data: 0 };
     const actualResponse = composeMessage(command, counterName, response);
-    const expectedResponse = `Counter ${counterName} : ${response.body}\n`;
+    const expectedResponse = `Counter ${counterName} : ${response.data}`;
     assertEquals(actualResponse, expectedResponse);
   });
 
   it("list should return list in  response", () => {
     const command = "list";
     const counterName = "day";
-    const response = { body: { "day": 0, "night": 0 } };
+    const response = { data: { "day": 0, "night": 0 } };
     const actualResponse = composeMessage(command, counterName, response);
-    const expectedResponse = `day : 0\nnight : 0\n`;
+    const expectedResponse = `day : 0\nnight : 0`;
     assertEquals(actualResponse, expectedResponse);
   });
 });

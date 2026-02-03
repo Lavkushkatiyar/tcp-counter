@@ -9,14 +9,14 @@ export class CounterStore {
     if (counterName === undefined) {
       return {
         success: false,
-        error: `Error: counterName is undefined\n`,
+        error: `Error: counterName is not provided`,
       };
     }
 
-    if ((counterName in this.#counters)) {
+    if (counterName in this.#counters) {
       return {
         success: false,
-        error: `Error: counter ${counterName} already exist\n`,
+        error: `Error: counter ${counterName} already exist`,
       };
     }
     this.#counters[counterName] = 0;
@@ -28,14 +28,14 @@ export class CounterStore {
     if (counterName === undefined) {
       return {
         success: false,
-        error: `Error: Counter name is undefined\n`,
+        error: `Error: Counter name is not provided`,
       };
     }
 
     if (!(counterName in this.#counters)) {
       return {
         success: false,
-        error: `Error: Counter ${counterName} does not exist\n`,
+        error: `Error: Counter ${counterName} does not exist`,
       };
     }
 
@@ -47,23 +47,31 @@ export class CounterStore {
     if (Object.keys(this.#counters).length === 0) {
       return {
         success: false,
-        error: `Error: No counters available\n`,
+        error: `Error: No counters available`,
       };
     }
 
     return {
       success: true,
-      body: { ...this.#counters },
+      data: { ...this.#counters },
     };
   }
 
   deleteCounter(counterName) {
+    if (counterName === undefined) {
+      return {
+        success: false,
+        error: `Error: Counter is not provided`,
+      };
+    }
+
     if (!(counterName in this.#counters)) {
       return {
         success: false,
-        error: `Error: Counter ${counterName} does not exist\n`,
+        error: `Error: Counter ${counterName} does not exist`,
       };
     }
+
     delete this.#counters[counterName];
 
     return { success: true };
@@ -73,20 +81,20 @@ export class CounterStore {
     if (counterName === undefined) {
       return {
         success: false,
-        error: `Error: Counter is not provided\n`,
+        error: `Error: Counter is not provided`,
       };
     }
 
     if (!(counterName in this.#counters)) {
       return {
         success: false,
-        error: `Error: Counter ${counterName} does not exist\n`,
+        error: `Error: Counter ${counterName} does not exist`,
       };
     }
 
     return {
       success: true,
-      body: this.#counters[counterName],
+      data: this.#counters[counterName],
     };
   }
 }

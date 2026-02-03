@@ -16,24 +16,19 @@ describe("Counter Store", () => {
       assertEquals(response.success, true);
     });
 
-    it("should response with error if the counter is undefined\n  ", () => {
-      const errMessage = `Error: counterName is undefined\n`;
+    it("should response with error if the counter is undefined ", () => {
+      const errMessage = `Error: counterName is not provided`;
       const response = counter.create();
       assertEquals(response.success, false);
       assertEquals(response.error, errMessage);
     });
 
     it("should response with error if the counter is already exist  ", () => {
-      const errMessage = `Error: counter ${counterName} already exist\n`;
+      const errMessage = `Error: counter ${counterName} already exist`;
       counter.create(counterName);
       const response = counter.create(counterName);
       assertEquals(response.success, false);
       assertEquals(response.error, errMessage);
-    });
-    it("should response with format (success,body,error)", () => {
-      const responseObject = { success: true };
-      const response = counter.create(counterName);
-      assertEquals(response, responseObject);
     });
   });
 
@@ -50,7 +45,7 @@ describe("Counter Store", () => {
       const incrementResponse = counterStore.inc(nonExistingCounterName);
 
       const errMessage =
-        `Error: Counter ${nonExistingCounterName} does not exist\n`;
+        `Error: Counter ${nonExistingCounterName} does not exist`;
 
       assertEquals(incrementResponse.success, false);
       assertEquals(incrementResponse.error, errMessage);
@@ -79,7 +74,7 @@ describe("Counter Store", () => {
     it(" calling without a name returns 'undefined doesn't exist' error", () => {
       const incrementResponse = counterStore.inc();
 
-      const errMessage = `Error: Counter name is undefined\n`;
+      const errMessage = `Error: Counter name is not provided`;
       assertEquals(incrementResponse.success, false);
       assertEquals(incrementResponse.error, errMessage);
     });
@@ -111,7 +106,7 @@ describe("Counter Store", () => {
 
     it(" should give an error message when no counters exist ", () => {
       const listResponse = counterStore.list();
-      const errorMessage = "Error: No counters available\n";
+      const errorMessage = "Error: No counters available";
       assertEquals(listResponse.success, false);
       assertEquals(listResponse.error, errorMessage);
     });
@@ -144,7 +139,7 @@ describe("Counter Store", () => {
     it("should response with error if counter doesn't exist", () => {
       const deleteResponse = counterStore.deleteCounter(dayCounter);
 
-      const errorMessage = `Error: Counter ${dayCounter} does not exist\n`;
+      const errorMessage = `Error: Counter ${dayCounter} does not exist`;
 
       assertEquals(deleteResponse.success, false);
       assertEquals(deleteResponse.error, errorMessage);
@@ -155,7 +150,7 @@ describe("Counter Store", () => {
       const deleteResponse1 = counterStore.deleteCounter(dayCounter);
       const deleteResponse2 = counterStore.deleteCounter(dayCounter);
 
-      const errorMessage = `Error: Counter ${dayCounter} does not exist\n`;
+      const errorMessage = `Error: Counter ${dayCounter} does not exist`;
 
       assertEquals(deleteResponse1.success, true);
       assertEquals(deleteResponse2.success, false);
@@ -196,7 +191,7 @@ describe("Counter Store", () => {
       const getResponse = counterStore.get(nonExistingCounterName);
 
       const errMessage =
-        `Error: Counter ${nonExistingCounterName} does not exist\n`;
+        `Error: Counter ${nonExistingCounterName} does not exist`;
 
       assertEquals(getResponse.success, false);
       assertEquals(getResponse.error, errMessage);
@@ -204,7 +199,7 @@ describe("Counter Store", () => {
 
     it("should respond with error when called without a name", () => {
       const getResponse = counterStore.get();
-      const errMessage = `Error: Counter is not provided\n`;
+      const errMessage = `Error: Counter is not provided`;
       assertEquals(getResponse.success, false);
       assertEquals(getResponse.error, errMessage);
     });

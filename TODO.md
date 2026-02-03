@@ -183,4 +183,8 @@ get(counterName)
 
 # tests
 
-[] test for the counter [] write test to test the function
+```
+[] test for the counter
+. [] write test to test the function response format
+[] write test for the server_connection
+```
