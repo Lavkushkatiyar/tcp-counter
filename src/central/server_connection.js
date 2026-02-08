@@ -2,18 +2,18 @@ const decoder = new TextDecoder();
 const encoder = new TextEncoder();
 const BUFFER_SIZE = 1024;
 
-const commandMethodMap = {
-  create: "create",
-  inc: "inc",
-  delete: "deleteCounter",
-  list: "list",
-  get: "get",
+const commandMap = {
+  create: (store, name) => store.create(name),
+  inc: (store, name) => store.inc(name),
+  delete: (store, name) => store.deleteCounter(name),
+  list: (store) => store.list(),
+  get: (store, name) => store.get(name),
 };
 
-export const handleRequest = (request, counterStore) => {
-  const { command, counterName } = request;
+export const handleRequest = ({ command, counterName }, counterStore) => {
+  const commandHandler = commandMap[command];
 
-  return counterStore[commandMethodMap[command]](counterName);
+  return commandHandler(counterStore, counterName);
 };
 
 export const sendResponse = async (connection, response) => {
@@ -25,6 +25,7 @@ export const closeConnection = async (connection) => {
     success: false,
     error: "Connection terminated",
   };
+
   await sendResponse(connection, terminationResponse);
   connection.close();
 };

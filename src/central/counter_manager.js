@@ -6,13 +6,6 @@ export class CounterStore {
   }
 
   create(counterName) {
-    if (counterName === undefined) {
-      return {
-        success: false,
-        error: `Error: counterName is not provided`,
-      };
-    }
-
     if (counterName in this.#counters) {
       return {
         success: false,
@@ -25,13 +18,6 @@ export class CounterStore {
   }
 
   inc(counterName) {
-    if (counterName === undefined) {
-      return {
-        success: false,
-        error: `Error: Counter name is not provided`,
-      };
-    }
-
     if (!(counterName in this.#counters)) {
       return {
         success: false,
@@ -58,13 +44,6 @@ export class CounterStore {
   }
 
   deleteCounter(counterName) {
-    if (counterName === undefined) {
-      return {
-        success: false,
-        error: `Error: Counter is not provided`,
-      };
-    }
-
     if (!(counterName in this.#counters)) {
       return {
         success: false,
@@ -78,13 +57,6 @@ export class CounterStore {
   }
 
   get(counterName) {
-    if (counterName === undefined) {
-      return {
-        success: false,
-        error: `Error: Counter is not provided`,
-      };
-    }
-
     if (!(counterName in this.#counters)) {
       return {
         success: false,

@@ -3,19 +3,25 @@ import { composeMessage } from "./response_format.js";
 const decoder = new TextDecoder();
 const encoder = new TextEncoder();
 
-const BUFFER_SIZE = 1024;
+const isValidRequest = ({ command, counterName }) => {
+  const undefinedResponse = {
+    success: false,
+    error: "counterName is not provided",
+  };
+  const validCommands = ["create", "inc", "delete", "get", "list", "exit"];
 
-const isValid = (request) => {
-  const validRequests = ["create", "inc", "delete", "get", "list", "exit"];
-  return validRequests.includes(request);
+  if (!validCommands.includes(command)) {
+    return { success: false, error: "Invalid command" };
+  }
+  if (command !== "list" && command !== "exit") {
+    return (counterName === undefined) ? undefinedResponse : { success: true };
+  }
+  return { success: true };
 };
 
-const parser = (request) => {
+const parseRequest = (request) => {
   const [command, counterName] = request.trim().split(" ");
 
-  if (!isValid(request)) {
-    return { command, counterName, error: `Invalid command` };
-  }
   return { command, counterName };
 };
 
@@ -24,13 +30,14 @@ const handleResponse = ({ command, counterName }, response) => {
     ? composeMessage(command, counterName, response)
     : response.error;
 
-  console.log(`${message}`);
+  console.log(message);
 };
 
 const readResponse = async (client) => {
-  const buffer = new Uint8Array(BUFFER_SIZE);
+  const buffer = new Uint8Array(1024);
   const readBytes = await client.read(buffer);
   const response = decoder.decode(buffer.subarray(0, readBytes));
+
   return JSON.parse(response);
 };
 
@@ -38,22 +45,24 @@ export const clientHandler = async (client) => {
   while (true) {
     const request = prompt("Enter Request : ");
 
-    const parsedRequest = parser(request);
+    const parsedRequest = parseRequest(request);
+    const validationResult = isValidRequest(parsedRequest);
 
-    const isValidRequest = isValid(parsedRequest.command);
+    if (!validationResult.success) {
+      handleResponse(parsedRequest, validationResult);
+      continue;
+    }
 
-    if (isValidRequest) {
-      await client.write(encoder.encode(JSON.stringify(parsedRequest))); // fix
+    await client.write(
+      encoder.encode(JSON.stringify(parsedRequest)),
+    );
 
-      const response = await readResponse(client);
-      handleResponse(parsedRequest, response);
+    const response = await readResponse(client);
+    handleResponse(parsedRequest, response);
 
-      if (parsedRequest.command === "exit") {
-        client.close();
-        return;
-      }
-    } else {
-      return console.log(`Invalid command`);
+    if (parsedRequest.command === "exit") {
+      client.close();
+      return;
     }
   }
 };

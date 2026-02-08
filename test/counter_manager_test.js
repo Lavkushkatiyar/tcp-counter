@@ -16,13 +16,6 @@ describe("Counter Store", () => {
       assertEquals(response.success, true);
     });
 
-    it("should response with error if the counter is undefined ", () => {
-      const errMessage = `Error: counterName is not provided`;
-      const response = counter.create();
-      assertEquals(response.success, false);
-      assertEquals(response.error, errMessage);
-    });
-
     it("should response with error if the counter is already exist  ", () => {
       const errMessage = `Error: counter ${counterName} already exist`;
       counter.create(counterName);
@@ -69,14 +62,6 @@ describe("Counter Store", () => {
       assertEquals(firstIncrementResponse.success, true);
       assertEquals(secondIncrementResponse.success, true);
       assertEquals(thirdIncrementResponse.success, true);
-    });
-
-    it(" calling without a name returns 'undefined doesn't exist' error", () => {
-      const incrementResponse = counterStore.inc();
-
-      const errMessage = `Error: Counter name is not provided`;
-      assertEquals(incrementResponse.success, false);
-      assertEquals(incrementResponse.error, errMessage);
     });
   });
 
@@ -155,15 +140,6 @@ describe("Counter Store", () => {
       assertEquals(deleteResponse2.success, false);
       assertEquals(deleteResponse2.error, errorMessage);
     });
-
-    it("should respond with error if counter does not provided", () => {
-      const getResponse = counterStore.deleteCounter();
-
-      const errMessage = `Error: Counter is not provided`;
-
-      assertEquals(getResponse.success, false);
-      assertEquals(getResponse.error, errMessage);
-    });
   });
   describe("get", () => {
     let existingCounterName;
@@ -201,13 +177,6 @@ describe("Counter Store", () => {
       const errMessage =
         `Error: Counter ${nonExistingCounterName} does not exist`;
 
-      assertEquals(getResponse.success, false);
-      assertEquals(getResponse.error, errMessage);
-    });
-
-    it("should respond with error when called without a name", () => {
-      const getResponse = counterStore.get();
-      const errMessage = `Error: Counter is not provided`;
       assertEquals(getResponse.success, false);
       assertEquals(getResponse.error, errMessage);
     });
