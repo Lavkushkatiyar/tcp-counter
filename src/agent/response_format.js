@@ -7,7 +7,6 @@ const responseTemplates = {
   create: (counterName) => `Counter ${counterName} created`,
   inc: (counterName) => `Counter ${counterName} incremented`,
   get: (counterName, response) => `Counter ${counterName} : ${response.data}`,
-
   delete: (counterName) => `Counter ${counterName} deleted`,
   list: (counterName, response) => formatCountersList(counterName, response),
 };

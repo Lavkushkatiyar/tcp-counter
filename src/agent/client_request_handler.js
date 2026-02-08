@@ -2,9 +2,8 @@ import { composeMessage } from "./response_format.js";
 
 const decoder = new TextDecoder();
 const encoder = new TextEncoder();
-const PORT = 8001;
+
 const BUFFER_SIZE = 1024;
-const HOSTNAME = "127.0.0.1";
 
 const isValid = (request) => {
   const validRequests = ["create", "inc", "delete", "get", "list", "exit"];
@@ -13,6 +12,7 @@ const isValid = (request) => {
 
 const parser = (request) => {
   const [command, counterName] = request.trim().split(" ");
+
   if (!isValid(request)) {
     return { command, counterName, error: `Invalid command` };
   }
@@ -34,7 +34,7 @@ const readResponse = async (client) => {
   return JSON.parse(response);
 };
 
-const handleRequest = async (client) => {
+export const clientHandler = async (client) => {
   while (true) {
     const request = prompt("Enter Request : ");
 
@@ -43,7 +43,7 @@ const handleRequest = async (client) => {
     const isValidRequest = isValid(parsedRequest.command);
 
     if (isValidRequest) {
-      await client.write(encoder.encode(JSON.stringify(parsedRequest)));
+      await client.write(encoder.encode(JSON.stringify(parsedRequest))); // fix
 
       const response = await readResponse(client);
       handleResponse(parsedRequest, response);
@@ -57,25 +57,3 @@ const handleRequest = async (client) => {
     }
   }
 };
-
-const connectToServer = async (hostname, port) =>
-  await Deno.connect({
-    hostname,
-    port,
-    transport: "tcp",
-  });
-
-const main = async (hostname, port) => {
-  let client;
-
-  try {
-    client = await connectToServer(hostname, port);
-  } catch {
-    console.log(`Connection Failed`);
-    return;
-  }
-
-  await handleRequest(client);
-};
-
-main(HOSTNAME, PORT);
