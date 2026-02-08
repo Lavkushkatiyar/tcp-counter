@@ -1,5 +1,5 @@
-import { handleConnection } from "./server_connection.js";
-import { CounterStore } from "./counter_manager.js";
+import { handleConnection } from "./src/central/server_connection.js";
+import { CounterStore } from "./src/central/counter_manager.js";
 
 const PORT = 8001;
 

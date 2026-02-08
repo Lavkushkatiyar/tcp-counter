@@ -13,23 +13,19 @@ const commandMethodMap = {
 export const handleRequest = (request, counterStore) => {
   const { command, counterName } = request;
 
-  if (!(command in commandMethodMap)) {
-    return { success: false, error: `Invalid command` };
-  }
-
   return counterStore[commandMethodMap[command]](counterName);
 };
 
-const sendResponse = async (connection, response) => {
+export const sendResponse = async (connection, response) => {
   await connection.write(encoder.encode(JSON.stringify(response)));
 };
 
-const closeConnection = async (connection) => {
+export const closeConnection = async (connection) => {
   const terminationResponse = {
     success: false,
     error: "Connection terminated",
   };
-  await sendResponse(terminationResponse);
+  await sendResponse(connection, terminationResponse);
   connection.close();
 };
 

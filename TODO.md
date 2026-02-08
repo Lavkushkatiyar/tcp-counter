@@ -175,16 +175,20 @@ get(counterName)
 
 [✅] add abstraction by dividing function in different files[central.js]
 
-[✅] add abstraction by dividing function in different files[central.js]
+- [x] add abstraction by dividing function in different files[central.js]
 
-[✅] add abstraction by dividing function in different files[agent.js]
+[x] add abstraction by dividing function in different files[agent.js]
 
-[] need to create the parser for user command
+[ ] need to create the parser for user command
 
 # tests
 
 ```
-[] test for the counter
-. [] write test to test the function response format
-[] write test for the server_connection
+[ ] test for the counter
+. [ ] write test to test the function response format
+[ ] write test for the server_connection
+
+[ ] the validation of the any undefined name or missing info in message should check on the gate
+not in the class .
+[ ] i have to validate the the request after parsing.
 ```

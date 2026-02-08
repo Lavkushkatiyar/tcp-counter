@@ -115,7 +115,6 @@ describe("Counter Store", () => {
   describe("delete", () => {
     let dayCounter;
     let counterStore;
-
     beforeEach(() => {
       counterStore = new CounterStore({});
       dayCounter = "day";
@@ -155,6 +154,15 @@ describe("Counter Store", () => {
       assertEquals(deleteResponse1.success, true);
       assertEquals(deleteResponse2.success, false);
       assertEquals(deleteResponse2.error, errorMessage);
+    });
+
+    it("should respond with error if counter does not provided", () => {
+      const getResponse = counterStore.deleteCounter();
+
+      const errMessage = `Error: Counter is not provided`;
+
+      assertEquals(getResponse.success, false);
+      assertEquals(getResponse.error, errMessage);
     });
   });
   describe("get", () => {

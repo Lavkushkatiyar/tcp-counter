@@ -6,8 +6,16 @@ const PORT = 8001;
 const BUFFER_SIZE = 1024;
 const HOSTNAME = "127.0.0.1";
 
+const isValid = (request) => {
+  const validRequests = ["create", "inc", "delete", "get", "list", "exit"];
+  return validRequests.includes(request);
+};
+
 const parser = (request) => {
   const [command, counterName] = request.trim().split(" ");
+  if (!isValid(request)) {
+    return { command, counterName, error: `Invalid command` };
+  }
   return { command, counterName };
 };
 
@@ -29,16 +37,23 @@ const readResponse = async (client) => {
 const handleRequest = async (client) => {
   while (true) {
     const request = prompt("Enter Request : ");
+
     const parsedRequest = parser(request);
 
-    await client.write(encoder.encode(JSON.stringify(parsedRequest)));
+    const isValidRequest = isValid(parsedRequest.command);
 
-    const response = await readResponse(client);
-    handleResponse(parsedRequest, response);
+    if (isValidRequest) {
+      await client.write(encoder.encode(JSON.stringify(parsedRequest)));
 
-    if (parsedRequest.command === "exit") {
-      client.close();
-      return;
+      const response = await readResponse(client);
+      handleResponse(parsedRequest, response);
+
+      if (parsedRequest.command === "exit") {
+        client.close();
+        return;
+      }
+    } else {
+      return console.log(`Invalid command`);
     }
   }
 };
