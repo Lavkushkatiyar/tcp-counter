@@ -191,4 +191,6 @@ get(counterName)
 [ ] the validation of the any undefined name or missing info in message should check on the gate
 not in the class .
 [ ] i have to validate the the request after parsing.
+
+[x] i have to pass only error code from the counterManager and test it here only.
 ```

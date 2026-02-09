@@ -2,16 +2,35 @@ const decoder = new TextDecoder();
 const encoder = new TextEncoder();
 const BUFFER_SIZE = 1024;
 
-const commandMap = {
-  create: (store, name) => store.create(name),
-  inc: (store, name) => store.inc(name),
-  delete: (store, name) => store.deleteCounter(name),
+const ERROR_MSG_TEMPLATES = {
+  101: `Error: counter already exists`,
+  102: `Error: counter does not exist`,
+  103: `Error: No counters available`,
+  100: `Connection terminated`,
+};
+
+const COMMANDS_MAP = {
+  create: (store, counterName) => store.create(counterName),
+  inc: (store, counterName) => store.inc(counterName),
+  delete: (store, counterName) => store.deleteCounter(counterName),
   list: (store) => store.list(),
-  get: (store, name) => store.get(name),
+  get: (store, counterName) => store.get(counterName),
+};
+
+const composeResponse = (response) => {
+  if (response.success) {
+    return response;
+  }
+  const errorMessage = ERROR_MSG_TEMPLATES[response.errorCode];
+
+  return {
+    success: false,
+    error: errorMessage,
+  };
 };
 
 export const handleRequest = ({ command, counterName }, counterStore) => {
-  const commandHandler = commandMap[command];
+  const commandHandler = COMMANDS_MAP[command];
 
   return commandHandler(counterStore, counterName);
 };
@@ -49,6 +68,7 @@ export const handleConnection = async (connection, counterStore) => {
     }
 
     const response = await handleRequest(request, counterStore);
-    await sendResponse(connection, response);
+    const formattedResponse = composeResponse(response);
+    await sendResponse(connection, formattedResponse);
   }
 };

@@ -9,7 +9,7 @@ export class CounterStore {
     if (counterName in this.#counters) {
       return {
         success: false,
-        error: `Error: counter ${counterName} already exist`,
+        errorCode: 101,
       };
     }
     this.#counters[counterName] = 0;
@@ -21,7 +21,7 @@ export class CounterStore {
     if (!(counterName in this.#counters)) {
       return {
         success: false,
-        error: `Error: Counter ${counterName} does not exist`,
+        errorCode: 102,
       };
     }
 
@@ -33,7 +33,7 @@ export class CounterStore {
     if (Object.keys(this.#counters).length === 0) {
       return {
         success: false,
-        error: `Error: No counters available`,
+        errorCode: 103,
       };
     }
 
@@ -47,7 +47,7 @@ export class CounterStore {
     if (!(counterName in this.#counters)) {
       return {
         success: false,
-        error: `Error: Counter ${counterName} does not exist`,
+        errorCode: 102,
       };
     }
 
@@ -60,7 +60,7 @@ export class CounterStore {
     if (!(counterName in this.#counters)) {
       return {
         success: false,
-        error: `Error: Counter ${counterName} does not exist`,
+        errorCode: 102,
       };
     }
 

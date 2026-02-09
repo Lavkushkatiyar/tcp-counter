@@ -1,6 +1,12 @@
 import { assertEquals } from "@std/assert";
 import { beforeEach, describe, it } from "@std/testing/bdd";
 import { CounterStore } from "../src/central/counter_manager.js";
+const ERROR_MSG_TEMPLATES = {
+  101: `Error: counter already exists`,
+  102: `Error: counter does not exist`,
+  103: `Error: No counters available`,
+  100: `Connection terminated`,
+};
 
 describe("Counter Store", () => {
   describe("create", () => {
@@ -17,11 +23,11 @@ describe("Counter Store", () => {
     });
 
     it("should response with error if the counter is already exist  ", () => {
-      const errMessage = `Error: counter ${counterName} already exist`;
+      const errMessage = `Error: counter already exists`;
       counter.create(counterName);
       const response = counter.create(counterName);
       assertEquals(response.success, false);
-      assertEquals(response.error, errMessage);
+      assertEquals(ERROR_MSG_TEMPLATES[response.errorCode], errMessage);
     });
   });
 
@@ -37,11 +43,13 @@ describe("Counter Store", () => {
     it(" should respond with error if the counter does not exist", () => {
       const incrementResponse = counterStore.inc(nonExistingCounterName);
 
-      const errMessage =
-        `Error: Counter ${nonExistingCounterName} does not exist`;
+      const errMessage = `Error: counter does not exist`;
 
       assertEquals(incrementResponse.success, false);
-      assertEquals(incrementResponse.error, errMessage);
+      assertEquals(
+        ERROR_MSG_TEMPLATES[incrementResponse.errorCode],
+        errMessage,
+      );
     });
 
     it(" should increment an existing counter and return success", () => {
@@ -93,7 +101,7 @@ describe("Counter Store", () => {
       const listResponse = counterStore.list();
       const errorMessage = "Error: No counters available";
       assertEquals(listResponse.success, false);
-      assertEquals(listResponse.error, errorMessage);
+      assertEquals(ERROR_MSG_TEMPLATES[listResponse.errorCode], errorMessage);
     });
   });
 
@@ -123,10 +131,10 @@ describe("Counter Store", () => {
     it("should response with error if counter doesn't exist", () => {
       const deleteResponse = counterStore.deleteCounter(dayCounter);
 
-      const errorMessage = `Error: Counter ${dayCounter} does not exist`;
+      const errorMessage = `Error: counter does not exist`;
 
       assertEquals(deleteResponse.success, false);
-      assertEquals(deleteResponse.error, errorMessage);
+      assertEquals(ERROR_MSG_TEMPLATES[deleteResponse.errorCode], errorMessage);
     });
     it("should response with error if deleting same counter twice", () => {
       counterStore.create(dayCounter);
@@ -134,11 +142,14 @@ describe("Counter Store", () => {
       const deleteResponse1 = counterStore.deleteCounter(dayCounter);
       const deleteResponse2 = counterStore.deleteCounter(dayCounter);
 
-      const errorMessage = `Error: Counter ${dayCounter} does not exist`;
+      const errorMessage = `Error: counter does not exist`;
 
       assertEquals(deleteResponse1.success, true);
       assertEquals(deleteResponse2.success, false);
-      assertEquals(deleteResponse2.error, errorMessage);
+      assertEquals(
+        ERROR_MSG_TEMPLATES[deleteResponse2.errorCode],
+        errorMessage,
+      );
     });
   });
   describe("get", () => {
@@ -174,11 +185,10 @@ describe("Counter Store", () => {
     it("should respond with error if counter does not exist", () => {
       const getResponse = counterStore.get(nonExistingCounterName);
 
-      const errMessage =
-        `Error: Counter ${nonExistingCounterName} does not exist`;
+      const errMessage = `Error: counter does not exist`;
 
       assertEquals(getResponse.success, false);
-      assertEquals(getResponse.error, errMessage);
+      assertEquals(ERROR_MSG_TEMPLATES[getResponse.errorCode], errMessage);
     });
   });
 });
