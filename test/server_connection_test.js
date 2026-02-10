@@ -11,7 +11,7 @@ describe("server Connection test", () => {
     const mockStore = {
       create: (name) => ({ success: true, data: `created ${name}` }),
       inc: (name) => ({ success: true, data: `inc ${name}` }),
-      deleteCounter: (name) => ({ success: true, data: `deleted ${name}` }),
+      delete: (name) => ({ success: true, data: `deleted ${name}` }),
       list: () => ({ success: true, data: { day: 0 } }),
       get: () => ({ success: true, data: 5 }),
     };
@@ -30,7 +30,7 @@ describe("server Connection test", () => {
       assertEquals(actual, expected);
     });
 
-    it("should route delete command to deleteCounter method", () => {
+    it("should route delete command to delete method", () => {
       const request = { command: "delete", counterName: "day" };
       const actual = handleRequest(request, mockStore);
       const expected = { success: true, data: "deleted day" };

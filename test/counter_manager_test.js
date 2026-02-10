@@ -115,32 +115,33 @@ describe("Counter Store", () => {
 
     it("should delete response success after deleting a counter ", () => {
       counterStore.create(dayCounter);
-      const deleteResponse = counterStore.deleteCounter(dayCounter);
+      const deleteResponse = counterStore.delete(dayCounter);
 
       assertEquals(deleteResponse.success, true);
     });
 
     it("listing counter to verify delete", () => {
       counterStore.create(dayCounter);
-      const deleteResponse = counterStore.deleteCounter(dayCounter);
+      const deleteResponse = counterStore.delete(dayCounter);
       const listResponse = counterStore.list();
       assertEquals(deleteResponse.success, true);
       assertEquals(listResponse.success, false);
     });
 
     it("should response with error if counter doesn't exist", () => {
-      const deleteResponse = counterStore.deleteCounter(dayCounter);
+      const deleteResponse = counterStore.delete(dayCounter);
 
       const errorMessage = `Error: counter does not exist`;
 
       assertEquals(deleteResponse.success, false);
       assertEquals(ERROR_MSG_TEMPLATES[deleteResponse.errorCode], errorMessage);
     });
+
     it("should response with error if deleting same counter twice", () => {
       counterStore.create(dayCounter);
 
-      const deleteResponse1 = counterStore.deleteCounter(dayCounter);
-      const deleteResponse2 = counterStore.deleteCounter(dayCounter);
+      const deleteResponse1 = counterStore.delete(dayCounter);
+      const deleteResponse2 = counterStore.delete(dayCounter);
 
       const errorMessage = `Error: counter does not exist`;
 
@@ -152,6 +153,7 @@ describe("Counter Store", () => {
       );
     });
   });
+
   describe("get", () => {
     let existingCounterName;
     let nonExistingCounterName;

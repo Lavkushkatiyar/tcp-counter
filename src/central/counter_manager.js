@@ -43,7 +43,7 @@ export class CounterStore {
     };
   }
 
-  deleteCounter(counterName) {
+  delete(counterName) {
     if (!(counterName in this.#counters)) {
       return {
         success: false,

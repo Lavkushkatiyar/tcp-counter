@@ -8,6 +8,7 @@ const isValidRequest = ({ command, counterName }) => {
     success: false,
     error: "counterName is not provided",
   };
+
   const validCommands = ["create", "inc", "delete", "get", "list", "exit"];
 
   if (!validCommands.includes(command)) {
@@ -25,12 +26,13 @@ const parseRequest = (request) => {
   return { command, counterName };
 };
 
-const handleResponse = ({ command, counterName }, response) => {
-  const message = response.success
-    ? composeMessage(command, counterName, response)
-    : response.error;
-
+const displaySuccessResponse = ({ command, counterName }, response) => {
+  const message = composeMessage(command, counterName, response);
   console.log(message);
+};
+
+const displayError = (errorMessage) => {
+  console.log(errorMessage);
 };
 
 const readResponse = async (client) => {
@@ -49,7 +51,7 @@ export const clientHandler = async (client) => {
     const validationResult = isValidRequest(parsedRequest);
 
     if (!validationResult.success) {
-      handleResponse(parsedRequest, validationResult);
+      displayError(validationResult.error);
       continue;
     }
 
@@ -58,7 +60,7 @@ export const clientHandler = async (client) => {
     );
 
     const response = await readResponse(client);
-    handleResponse(parsedRequest, response);
+    displaySuccessResponse(parsedRequest, response);
 
     if (parsedRequest.command === "exit") {
       client.close();

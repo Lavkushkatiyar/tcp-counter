@@ -9,10 +9,10 @@ const ERROR_MSG_TEMPLATES = {
   100: `Connection terminated`,
 };
 
-const COMMANDS_MAP = {
+const COMMAND_HANDLERS = {
   create: (store, counterName) => store.create(counterName),
   inc: (store, counterName) => store.inc(counterName),
-  delete: (store, counterName) => store.deleteCounter(counterName),
+  delete: (store, counterName) => store.delete(counterName),
   list: (store) => store.list(),
   get: (store, counterName) => store.get(counterName),
 };
@@ -30,7 +30,7 @@ const composeResponse = (response) => {
 };
 
 export const handleRequest = ({ command, counterName }, counterStore) => {
-  const commandHandler = COMMANDS_MAP[command];
+  const commandHandler = COMMAND_HANDLERS[command];
 
   return commandHandler(counterStore, counterName);
 };
